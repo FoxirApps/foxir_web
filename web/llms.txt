@@ -1,12 +1,11 @@
 # Foxir Apps
 
-> Foxir Apps is an independent studio that makes mobile apps for iPhone and Android: Better Today?, Paximus and Vouxe.
+> Foxir Apps is an independent studio that makes mobile apps for iPhone and Android: Better Today? and Paximus.
 
 ## Apps
 
 - [Better Today?](https://foxirapps.co/bettertoday): A habit tracker and daily journal app built around one question, "Did you get better today?"
 - [Paximus](https://foxirapps.co/paximus): A private companion for recognizing OCD and anxiety patterns with greater clarity.
-- [Vouxe](https://foxirapps.co/vouxe): A focused challenge tracker for turning personal commitments into lasting momentum.
 
 ## Better Today? in facts
 

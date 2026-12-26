@@ -43,29 +43,6 @@ const foxirElevated = Color('#202020');
 /// Subtle border on dark surfaces.
 const foxirHairline = Color('#2a2a2a');
 
-// Vouxe (dark + lime) tokens — matched to foxirapps.co/vouxe.app.
-
-/// Page base near-black.
-const vouxeBg = Color('#0a0a0a');
-
-/// Lime accent from the live Vouxe brand.
-const vouxeAccent = Color('#c8f000');
-
-/// Primary text on dark surfaces.
-const vouxeInk = Color('#f5f5f7');
-
-/// Secondary text on dark surfaces.
-const vouxeMuted = Color('#a8a8ad');
-
-/// Elevated card / panel surface.
-const vouxeSurface = Color('#121212');
-
-/// Slightly brighter elevated surface.
-const vouxeElevated = Color('#1a1a1a');
-
-/// Subtle border on dark surfaces.
-const vouxeHairline = Color('#2a2a2e');
-
 // Better Today (charcoal + gold) tokens — matched to the v2 app and its icon.
 
 /// Page ground: one quiet charcoal that deepens towards the bottom.
@@ -120,7 +97,6 @@ const playStoreBadgeSrc = '/vectors/google_play_badge.svg';
 /// Site / app icons (also used as per-route favicons).
 const foxirFaviconSrc = '/favicon.png';
 const paximusIconSrc = '/images/paximus-icon.png';
-const vouxeIconSrc = '/images/optimized/vouxe-icon-96.webp';
 const betterTodayIconSrc = '/images/optimized/bettertoday-icon-96.webp';
 
 // External links — Paximus.
@@ -133,14 +109,6 @@ const instagramUrl = 'https://www.instagram.com/paximus.app/';
 const linkedinUrl = 'https://www.linkedin.com/company/foxirapps/';
 const twitterUrl = 'https://x.com/foxirapps';
 const youtubeUrl = 'https://www.youtube.com/@FoxirApps';
-
-// External links — Vouxe.
-const vouxeAppStoreUrl = 'https://apps.apple.com/us/app/vouxe-challenge-tracker/id6756347081';
-const vouxePlayStoreUrl = 'https://play.google.com/store/apps/details?id=com.foxir.vouxe';
-const vouxePrivacyUrl = '/vouxe/privacy-policy';
-const vouxeTermsUrl = '/vouxe/terms-of-service';
-const vouxeTiktokUrl = 'https://www.tiktok.com/@vouxe.app';
-const vouxeInstagramUrl = 'https://www.instagram.com/vouxe.app';
 
 // External links — Better Today.
 const betterAppStoreUrl = 'https://apps.apple.com/us/app/better-today-daily-growth/id6748441674';

@@ -4,8 +4,6 @@ import '../../legal/better_privacy.dart';
 import '../../legal/better_terms.dart';
 import '../../legal/paximus_privacy.dart';
 import '../../legal/paximus_terms.dart';
-import '../../legal/vouxe_privacy.dart';
-import '../../legal/vouxe_terms.dart';
 import 'app_legal_page.dart';
 
 class PaximusPrivacyPage extends StatelessComponent {
@@ -28,30 +26,6 @@ class PaximusTermsPage extends StatelessComponent {
     return const AppLegalPage(
       shell: LegalAppShell.paximus,
       document: paximusTerms,
-    );
-  }
-}
-
-class VouxePrivacyPage extends StatelessComponent {
-  const VouxePrivacyPage({super.key});
-
-  @override
-  Component build(BuildContext context) {
-    return const AppLegalPage(
-      shell: LegalAppShell.vouxe,
-      document: vouxePrivacy,
-    );
-  }
-}
-
-class VouxeTermsPage extends StatelessComponent {
-  const VouxeTermsPage({super.key});
-
-  @override
-  Component build(BuildContext context) {
-    return const AppLegalPage(
-      shell: LegalAppShell.vouxe,
-      document: vouxeTerms,
     );
   }
 }

@@ -44,9 +44,6 @@ encode_lossless() {
     -o "$output_dir/$output_name"
 }
 
-# Foxir Apps showcase
-encode vouxe-app-store-icon.jpg vouxe-app-store-icon-144.webp 144
-
 # Better Today
 encode bettertoday-home.png bettertoday-home-420.webp 420
 encode bettertoday-home.png bettertoday-home-840.webp 840
@@ -80,18 +77,5 @@ encode paximus-feature-notes.png paximus-feature-notes-640.webp 640
 encode paximus-feature-notes.png paximus-feature-notes-1280.webp 1280
 encode paximus-feature-meditation.png paximus-feature-meditation-640.webp 640
 encode paximus-feature-meditation.png paximus-feature-meditation-1280.webp 1280
-
-# Vouxe
-encode vouxe-phones.png vouxe-hero-720.webp 720
-encode vouxe-phones.png vouxe-hero-1280.webp 1280
-encode vp1.png vouxe-feature-1-256.webp 256
-encode vp1.png vouxe-feature-1-512.webp 512
-encode vp2.png vouxe-feature-2-256.webp 256
-encode vp2.png vouxe-feature-2-512.webp 512
-encode vp3.png vouxe-feature-3-256.webp 256
-encode vp3.png vouxe-feature-3-512.webp 512
-encode vp4.png vouxe-feature-4-256.webp 256
-encode vp4.png vouxe-feature-4-512.webp 512
-encode_lossless vouxe-icon.png vouxe-icon-96.webp 96
 
 echo "Optimized images written to $output_dir"

@@ -7,13 +7,11 @@ import '../../components/bettertoday/header.dart' as better;
 import '../../components/legal/legal_document_view.dart';
 import '../../components/paximus/footer.dart' as paximus;
 import '../../components/paximus/header.dart' as paximus;
-import '../../components/vouxe/footer.dart' as vouxe;
-import '../../components/vouxe/header.dart' as vouxe;
 import '../../constants/theme.dart';
 import '../../legal/legal_document.dart';
 
 /// Which app chrome (header/footer + page class) wraps a legal document.
-enum LegalAppShell { paximus, vouxe, betterToday }
+enum LegalAppShell { paximus, betterToday }
 
 /// Legal document page inside an app landing shell.
 class AppLegalPage extends StatelessComponent {
@@ -37,14 +35,6 @@ class AppLegalPage extends StatelessComponent {
           favicon: paximusIconSrc,
           header: const paximus.Header(),
           footer: const paximus.Footer(),
-        ),
-      LegalAppShell.vouxe => (
-          pageClass: 'vouxe',
-          backHref: '/vouxe',
-          backLabel: 'Back to Vouxe',
-          favicon: vouxeIconSrc,
-          header: const vouxe.Header(),
-          footer: const vouxe.Footer(),
         ),
       LegalAppShell.betterToday => (
           pageClass: 'bettertoday',

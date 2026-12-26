@@ -21,13 +21,6 @@ const List<_AppEntry> _apps = [
     imageUrl: '/images/foxir/apps/paximus-abstract.png',
   ),
   (
-    name: 'Vouxe',
-    secondLine: null,
-    category: 'Challenge tracker',
-    pageUrl: '/vouxe',
-    imageUrl: '/images/foxir/apps/vouxe-abstract.png',
-  ),
-  (
     name: 'Better',
     secondLine: 'Today?',
     category: 'Daily growth',
@@ -36,7 +29,7 @@ const List<_AppEntry> _apps = [
   ),
 ];
 
-/// Equal-width horizontal showcase for Foxir's three products.
+/// Equal-width horizontal showcase for Foxir's products.
 class FoxirApps extends StatelessComponent {
   const FoxirApps({super.key});
 
