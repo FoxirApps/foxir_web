@@ -9,7 +9,7 @@ const List<_Value> _values = [
   (
     number: '01',
     title: 'Own products first',
-    description: 'We ship apps we believe in—Paximus, Vouxe, Better Today, and more to come.',
+    description: 'We ship apps we believe in—Paximus, Better Today, and more to come.',
   ),
   (
     number: '02',

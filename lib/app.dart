@@ -3,7 +3,6 @@ import 'package:jaspr_router/jaspr_router.dart';
 
 import 'components/bettertoday/metadata.dart';
 import 'components/paximus/metadata.dart';
-import 'components/vouxe/metadata.dart';
 import 'pages/apps.dart';
 import 'pages/bettertoday.dart';
 import 'pages/contact.dart';
@@ -12,7 +11,6 @@ import 'pages/legal/legal_pages.dart';
 import 'pages/not_found.dart';
 import 'pages/paximus.dart';
 import 'pages/studio.dart';
-import 'pages/vouxe.dart';
 
 /// The root component: the Foxir Apps umbrella site with one route per app.
 class App extends StatelessComponent {
@@ -56,21 +54,6 @@ class App extends StatelessComponent {
           path: '/paximus/terms-of-service',
           title: 'Terms of Service — Paximus',
           builder: (context, state) => const PaximusTermsPage(),
-        ),
-        Route(
-          path: '/vouxe',
-          title: vouxePageTitle,
-          builder: (context, state) => const VouxePage(),
-        ),
-        Route(
-          path: '/vouxe/privacy-policy',
-          title: 'Privacy Policy — Vouxe',
-          builder: (context, state) => const VouxePrivacyPage(),
-        ),
-        Route(
-          path: '/vouxe/terms-of-service',
-          title: 'Terms of Service — Vouxe',
-          builder: (context, state) => const VouxeTermsPage(),
         ),
         Route(
           path: '/bettertoday',

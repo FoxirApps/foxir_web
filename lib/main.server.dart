@@ -24,7 +24,7 @@ void main() {
       lang: 'en',
       meta: {
         'description':
-            'Foxir Apps is home to the products we craft in-house—Paximus, Vouxe, Better Today, and more. Explore our apps, and if you have an idea, let\'s talk.',
+            'Foxir Apps is home to the products we craft in-house—Paximus, Better Today, and more. Explore our apps, and if you have an idea, let\'s talk.',
         'theme-color': '#0e0e0e',
       },
       styles: [

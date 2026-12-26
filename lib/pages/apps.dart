@@ -26,14 +26,6 @@ const List<_ArchiveApp> _archiveApps = [
     imageUrl: '/images/foxir/apps/paximus-abstract.png',
   ),
   (
-    name: 'Vouxe',
-    category: 'Challenge tracker',
-    description: 'A focused challenge tracker for turning personal commitments into lasting momentum.',
-    url: '/vouxe',
-    className: 'is-vouxe',
-    imageUrl: '/images/foxir/apps/vouxe-abstract.png',
-  ),
-  (
     name: 'Better Today',
     category: 'Daily reflection',
     description: 'A calm daily ritual for reflection, intentional growth, and becoming a little better.',
@@ -104,7 +96,7 @@ class AppsPage extends StatelessComponent {
               ]),
               p([
                 .text(
-                  'Three independent products, built from zero to one and '
+                  'Two independent products, built from zero to one and '
                   'shaped around a clear purpose.',
                 ),
               ]),
@@ -120,7 +112,7 @@ class AppsPage extends StatelessComponent {
                 span([.text('Selected products')]),
                 p([.text('Available on iOS and Android.')]),
               ]),
-              span(classes: 'archive-projects-count', [.text('03 / 03')]),
+              span(classes: 'archive-projects-count', [.text('02 / 02')]),
             ]),
             div(classes: 'archive-grid', [
               for (var index = 0; index < _archiveApps.length; index++) _appCard(_archiveApps[index], index),
@@ -554,7 +546,6 @@ class AppsPage extends StatelessComponent {
           gap: .all(20.px),
           gridTemplate: const GridTemplate(
             columns: GridTracks([
-              GridTrack(TrackSize.fr(1)),
               GridTrack(TrackSize.fr(1)),
               GridTrack(TrackSize.fr(1)),
             ]),

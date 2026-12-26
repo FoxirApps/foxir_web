@@ -23,7 +23,7 @@ const List<_StudioPrinciple> _principles = [
   (
     number: '01',
     title: 'Own products first',
-    description: 'We ship apps we believe in — Paximus, Vouxe, Better Today, and what comes next.',
+    description: 'We ship apps we believe in — Paximus, Better Today, and what comes next.',
   ),
   (
     number: '02',
@@ -66,7 +66,7 @@ const List<_StudioStep> _steps = [
 ];
 
 const _facts = [
-  (value: '03', label: 'Live products'),
+  (value: '02', label: 'Live products'),
   (value: '01', label: 'Independent studio'),
   (value: 'Design +', label: 'Engineering'),
   (value: 'Zero → One', label: 'Built end to end'),
@@ -74,7 +74,6 @@ const _facts = [
 
 const _studioApps = [
   (name: 'Paximus', category: 'Mental wellness', url: '/paximus'),
-  (name: 'Vouxe', category: 'Challenge tracker', url: '/vouxe'),
   (name: 'Better Today', category: 'Daily reflection', url: '/bettertoday'),
 ];
 
@@ -1315,7 +1314,6 @@ class StudioPage extends StatelessComponent {
         display: .grid,
         gridTemplate: const GridTemplate(
           columns: GridTracks([
-            GridTrack(TrackSize.fr(1)),
             GridTrack(TrackSize.fr(1)),
             GridTrack(TrackSize.fr(1)),
           ]),
