@@ -66,28 +66,37 @@ const vouxeElevated = Color('#1a1a1a');
 /// Subtle border on dark surfaces.
 const vouxeHairline = Color('#2a2a2e');
 
-// Better Today (dark + gold) tokens — matched to AppColors.primary.
+// Better Today (charcoal + gold) tokens — matched to the v2 app and its icon.
 
-/// Page base near-black.
-const betterBg = Color('#0a0a0a');
+/// Page ground: one quiet charcoal that deepens towards the bottom.
+const betterGround = 'linear-gradient(#17171b, #0d0d10)';
 
-/// Gold accent from the Better Today brand.
-const betterAccent = Color('#ffd700');
+/// Text on gold surfaces.
+const betterOnAccent = Color('#1e1710');
 
-/// Primary text on dark surfaces.
-const betterInk = Color('#f5f5f7');
+/// Soft gold accent.
+const betterAccent = Color('#ecc58c');
 
-/// Secondary text on dark surfaces.
-const betterMuted = Color('#a8a8ad');
+/// Primary text on the charcoal ground.
+const betterInk = Color('#f7f2e9');
 
-/// Elevated card / panel surface.
-const betterSurface = Color('#121212');
+/// Secondary text on the charcoal ground.
+const betterMuted = Color('#c4bdb1');
 
-/// Slightly brighter elevated surface.
-const betterElevated = Color('#1a1a1a');
+/// Subtle border on the charcoal ground.
+const betterHairline = Color('#f7f2e921');
 
-/// Subtle border on dark surfaces.
-const betterHairline = Color('#2a2a2e');
+/// Headline typeface of the landing page.
+const betterDisplayFont = FontFamily.list([
+  FontFamily('Gelasio'),
+  FontFamily('Georgia'),
+  FontFamily('Noto Serif JP'),
+  FontFamily('Noto Serif KR'),
+  FontFamilies.serif,
+]);
+
+/// From this width the feature copy and its picture stand side by side.
+const betterWide = MediaQuery.screen(minWidth: Unit.pixels(860));
 
 /// Max content width of the page.
 final contentMaxWidth = 1100.px;
@@ -112,9 +121,7 @@ const playStoreBadgeSrc = '/vectors/google_play_badge.svg';
 const foxirFaviconSrc = '/favicon.png';
 const paximusIconSrc = '/images/paximus-icon.png';
 const vouxeIconSrc = '/images/optimized/vouxe-icon-96.webp';
-const betterTodayIconSrc = '/images/optimized/better-today-icon-96.webp';
-const betterTodayHeroSrc = '/images/bt_top.png';
-const betterTodayDownloadSrc = '/images/bt_bottom.png';
+const betterTodayIconSrc = '/images/optimized/bettertoday-icon-96.webp';
 
 // External links — Paximus.
 const appStoreUrl = 'https://apps.apple.com/us/app/ocd-anxiety-tracker-paximus/id6745874911';

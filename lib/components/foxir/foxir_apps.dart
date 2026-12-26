@@ -29,8 +29,8 @@ const List<_AppEntry> _apps = [
   ),
   (
     name: 'Better',
-    secondLine: 'Today',
-    category: 'Daily reflection',
+    secondLine: 'Today?',
+    category: 'Daily growth',
     pageUrl: '/bettertoday',
     imageUrl: '/images/foxir/apps/better-today-abstract.png',
   ),

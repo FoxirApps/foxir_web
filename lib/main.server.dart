@@ -32,7 +32,10 @@ void main() {
           'https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700'
           '&family=Space+Grotesk:wght@400;500;600;700'
           '&family=Geist:wght@300;400;600;700'
-          '&family=Hanken+Grotesk:wght@600;800;900&display=swap',
+          '&family=Hanken+Grotesk:wght@600;800;900'
+          '&family=Gelasio'
+          '&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700'
+          '&family=Roboto+Slab:wght@600&display=swap',
         ),
         css('*, *::before, *::after').styles(
           padding: .zero,
@@ -61,6 +64,12 @@ void main() {
         ),
       ],
       head: [
+        link(rel: 'preconnect', href: 'https://fonts.googleapis.com'),
+        link(
+          rel: 'preconnect',
+          href: 'https://fonts.gstatic.com',
+          attributes: const {'crossorigin': ''},
+        ),
         link(id: 'site-favicon', rel: 'icon', type: 'image/png', href: foxirFaviconSrc),
         script(
           content:

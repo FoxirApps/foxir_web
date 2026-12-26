@@ -45,15 +45,23 @@ encode_lossless() {
 }
 
 # Foxir Apps showcase
-encode better-today-app-store-icon.jpg better-today-app-store-icon-144.webp 144
 encode vouxe-app-store-icon.jpg vouxe-app-store-icon-144.webp 144
 
 # Better Today
-encode bt_top.png bt-top-720.webp 720
-encode bt_top.png bt-top-1360.webp 1360
-encode bt_bottom.png bt-bottom-640.webp 640
-encode bt_bottom.png bt-bottom-1280.webp 1280
-encode_lossless bt_logo_transparent.png better-today-icon-96.webp 96
+encode bettertoday-home.png bettertoday-home-420.webp 420
+encode bettertoday-home.png bettertoday-home-840.webp 840
+encode bettertoday-emblem.png bettertoday-emblem-960.webp 960
+encode bettertoday-emblem.png bettertoday-emblem-1900.webp 1900
+encode bettertoday-year-wall.png bettertoday-year-wall-1300.webp 1300
+encode bettertoday-year-wall.png bettertoday-year-wall-2600.webp 2600
+encode bettertoday-masterpiece.png bettertoday-masterpiece-520.webp 520
+encode bettertoday-masterpiece.png bettertoday-masterpiece-900.webp 900
+encode bettertoday-analytics.png bettertoday-analytics-960.webp 960
+encode bettertoday-analytics.png bettertoday-analytics-1900.webp 1900
+encode bettertoday-letters.png bettertoday-letters-960.webp 960
+encode bettertoday-letters.png bettertoday-letters-1900.webp 1900
+encode bettertoday-icon.png bettertoday-icon-96.webp 96
+encode bettertoday-icon.png bettertoday-icon-320.webp 320
 
 # Paximus
 encode land_1.png paximus-hero-a-320.webp 320

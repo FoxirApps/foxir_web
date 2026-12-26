@@ -5,13 +5,23 @@
 // Generated with jaspr_builder
 
 import 'package:jaspr/server.dart';
+import 'package:foxir_web/components/bettertoday/analytics.dart' as _analytics;
 import 'package:foxir_web/components/bettertoday/cta.dart' as _cta;
-import 'package:foxir_web/components/bettertoday/features.dart' as _features;
+import 'package:foxir_web/components/bettertoday/faq.dart' as _faq;
+import 'package:foxir_web/components/bettertoday/feature_copy.dart'
+    as _feature_copy;
 import 'package:foxir_web/components/bettertoday/footer.dart' as _footer;
 import 'package:foxir_web/components/bettertoday/header.dart' as _header;
 import 'package:foxir_web/components/bettertoday/hero.dart' as _hero;
-import 'package:foxir_web/components/bettertoday/video_story.dart'
-    as _video_story;
+import 'package:foxir_web/components/bettertoday/language_menu.dart'
+    as _language_menu;
+import 'package:foxir_web/components/bettertoday/language_offer.dart'
+    as _language_offer;
+import 'package:foxir_web/components/bettertoday/letters.dart' as _letters;
+import 'package:foxir_web/components/bettertoday/masterpiece.dart'
+    as _masterpiece;
+import 'package:foxir_web/components/bettertoday/week_emblem.dart'
+    as _week_emblem;
 import 'package:foxir_web/components/common/foxir_home_link.dart'
     as _foxir_home_link;
 import 'package:foxir_web/components/foxir/foxir_apps.dart' as _foxir_apps;
@@ -21,8 +31,7 @@ import 'package:foxir_web/components/foxir/foxir_hero.dart' as _foxir_hero;
 import 'package:foxir_web/components/legal/legal_document_view.dart'
     as _legal_document_view;
 import 'package:foxir_web/components/paximus/cta.dart' as _paximus_cta;
-import 'package:foxir_web/components/paximus/features.dart'
-    as _paximus_features;
+import 'package:foxir_web/components/paximus/features.dart' as _features;
 import 'package:foxir_web/components/paximus/footer.dart' as _paximus_footer;
 import 'package:foxir_web/components/paximus/header.dart' as _paximus_header;
 import 'package:foxir_web/components/paximus/hero.dart' as _paximus_hero;
@@ -60,12 +69,18 @@ import 'package:foxir_web/pages/vouxe.dart' as _vouxe;
 ServerOptions get defaultServerOptions => ServerOptions(
   styles: () => [
     ..._store_buttons.StoreButtons.styles,
+    ..._analytics.Analytics.styles,
     ..._cta.Cta.styles,
-    ..._features.Features.styles,
+    ..._faq.Faq.styles,
+    ..._feature_copy.FeatureCopy.styles,
     ..._footer.Footer.styles,
     ..._header.Header.styles,
     ..._hero.Hero.styles,
-    ..._video_story.VideoStory.styles,
+    ..._language_menu.LanguageMenu.styles,
+    ..._language_offer.LanguageOffer.styles,
+    ..._letters.Letters.styles,
+    ..._masterpiece.Masterpiece.styles,
+    ..._week_emblem.WeekEmblem.styles,
     ..._foxir_home_link.FoxirHomeLink.styles,
     ..._foxir_apps.FoxirApps.styles,
     ..._foxir_footer.FoxirFooter.styles,
@@ -73,7 +88,7 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._foxir_hero.FoxirHero.styles,
     ..._legal_document_view.LegalDocumentView.styles,
     ..._paximus_cta.Cta.styles,
-    ..._paximus_features.Features.styles,
+    ..._features.Features.styles,
     ..._paximus_footer.Footer.styles,
     ..._paximus_header.Header.styles,
     ..._paximus_hero.Hero.styles,

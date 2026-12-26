@@ -1,87 +1,89 @@
 import 'package:jaspr/dom.dart';
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/server.dart';
 
 import '../components/app_favicon.dart';
+import '../components/bettertoday/analytics.dart';
 import '../components/bettertoday/cta.dart';
-import '../components/bettertoday/features.dart';
+import '../components/bettertoday/faq.dart';
 import '../components/bettertoday/footer.dart';
 import '../components/bettertoday/header.dart';
 import '../components/bettertoday/hero.dart';
+import '../components/bettertoday/language_offer.dart';
+import '../components/bettertoday/letters.dart';
+import '../components/bettertoday/masterpiece.dart';
 import '../components/bettertoday/metadata.dart';
-import '../components/bettertoday/video_story.dart';
+import '../components/bettertoday/week_emblem.dart';
 import '../constants/theme.dart';
+import '../l10n/better_today/better_today_languages.dart';
 
-/// The Better Today app landing page, served at `/bettertoday`.
+/// The Better Today app landing page, served at `/bettertoday` in English and
+/// at `/bettertoday/tr` and so on in the other languages.
 ///
-/// Styles are scoped under `.bettertoday` with a premium digital atmosphere.
+/// Styles are scoped under `.bettertoday`, which the app's legal pages share.
 class BetterTodayPage extends StatelessComponent {
-  const BetterTodayPage({super.key});
+  const BetterTodayPage({this.copy = betterTodayEn, super.key});
+
+  final BetterTodayCopy copy;
 
   @override
   Component build(BuildContext context) {
-    return div(classes: 'bettertoday', const [
-      BetterTodayMetadata(),
-      AppFavicon(href: betterTodayIconSrc),
-      Header(),
-      Hero(),
-      VideoStory(),
-      Features(),
-      Cta(),
-      Footer(),
+    return div(classes: 'bettertoday', [
+      Document.html(attributes: {'lang': copy.locale}),
+      BetterTodayMetadata(copy: copy),
+      const AppFavicon(href: betterTodayIconSrc),
+      LanguageOffer(copy: copy),
+      Header(copy: copy, showLanguages: true),
+      main_([
+        Hero(copy: copy),
+        div(id: 'features', [
+          WeekEmblem(copy: copy),
+          Masterpiece(copy: copy),
+          Analytics(copy: copy),
+          Letters(copy: copy),
+        ]),
+        Faq(copy: copy),
+        Cta(copy: copy),
+      ]),
+      Footer(copy: copy),
     ]);
   }
 
   @css
   static List<StyleRule> get styles => [
     css('.bettertoday').styles(
-      position: const Position.relative(),
       minHeight: 100.vh,
       color: betterInk,
-      backgroundColor: const Color('#05070c'),
-      fontFamily: const .list([FontFamily('Space Grotesk'), FontFamilies.sansSerif]),
+      fontFamily: const .list([FontFamily('DM Sans'), FontFamilies.sansSerif]),
       raw: {
+        // The glowing pictures are blended onto this ground. A z-index,
+        // transform or filter on anything between them would cut that off.
         'isolation': 'isolate',
-        'overflow': 'clip',
+        'background': betterGround,
+        'overflow-x': 'clip',
       },
     ),
-    css('.bettertoday::before').styles(
-      position: const Position.fixed(),
-      zIndex: const ZIndex(0),
+    css('.bettertoday .wrap').styles(
+      maxWidth: 1280.px,
+      margin: .symmetric(horizontal: Unit.auto),
+      raw: {'padding-inline': 'clamp(20px, 5vw, 40px)'},
+    ),
+    css('.bettertoday a:focus-visible').styles(
+      radius: .circular(6.px),
       raw: {
-        'content': '""',
-        'top': '20%',
-        'left': '50%',
-        'width': '1px',
-        'height': '1px',
-        'pointer-events': 'none',
-        'box-shadow':
-            '-620px -280px 260px 190px rgba(24, 54, 135, 0.16), '
-            '580px -20px 250px 170px rgba(255, 215, 0, 0.055), '
-            '-260px 720px 300px 200px rgba(70, 38, 116, 0.12), '
-            '520px 1180px 320px 220px rgba(18, 48, 100, 0.12)',
+        'outline': '3px solid ${betterAccent.value}',
+        'outline-offset': '4px',
       },
     ),
-    css('.bettertoday::after').styles(
-      position: const Position.fixed(),
-      zIndex: const ZIndex(0),
-      backgroundColor: const Color('#02040a14'),
-      raw: {
-        'content': '""',
-        'inset': '0',
-        'pointer-events': 'none',
-        'box-shadow':
-            'inset 0 0 220px rgba(0, 0, 0, 0.46), '
-            'inset 0 -160px 220px rgba(0, 0, 0, 0.3), '
-            'inset 0 1px 0 rgba(255, 255, 255, 0.015)',
-      },
+    // The headline face has no Japanese or Korean. Those pages load a serif of
+    // their own, set without the tight Latin tracking and kept whole at words.
+    css('.bettertoday:lang(ja) :is(h1, h2), .bettertoday:lang(ko) :is(h1, h2)').styles(
+      letterSpacing: Unit.zero,
+      raw: {'line-height': '1.25', 'word-break': 'keep-all', 'overflow-wrap': 'anywhere'},
     ),
-    css('.bettertoday > section, .bettertoday > footer').styles(
-      position: const Position.relative(),
-      zIndex: const ZIndex(1),
-    ),
-    css('.bettertoday h1, .bettertoday h2, .bettertoday h3').styles(
-      fontWeight: .w700,
-      letterSpacing: (-0.035).em,
-    ),
+    css('.bettertoday:lang(ko) p').styles(raw: {'word-break': 'keep-all'}),
+    css.media(const MediaQuery.raw('(prefers-reduced-motion: reduce)'), [
+      css('html:has(.bettertoday)').styles(raw: {'scroll-behavior': 'auto'}),
+      css('.bettertoday *').styles(raw: {'transition': 'none !important'}),
+    ]),
   ];
 }

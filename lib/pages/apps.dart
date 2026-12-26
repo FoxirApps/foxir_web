@@ -34,9 +34,9 @@ const List<_ArchiveApp> _archiveApps = [
     imageUrl: '/images/foxir/apps/vouxe-abstract.png',
   ),
   (
-    name: 'Better Today',
-    category: 'Daily reflection',
-    description: 'A calm daily ritual for reflection, intentional growth, and becoming a little better.',
+    name: 'Better Today?',
+    category: 'Daily growth',
+    description: 'One question a day, and a year of answers that grows into a masterpiece of your own.',
     url: '/bettertoday',
     className: 'is-bettertoday',
     imageUrl: '/images/foxir/apps/better-today-abstract.png',

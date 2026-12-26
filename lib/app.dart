@@ -1,9 +1,9 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
-import 'components/bettertoday/metadata.dart';
 import 'components/paximus/metadata.dart';
 import 'components/vouxe/metadata.dart';
+import 'l10n/better_today/better_today_languages.dart';
 import 'pages/apps.dart';
 import 'pages/bettertoday.dart';
 import 'pages/contact.dart';
@@ -72,11 +72,12 @@ class App extends StatelessComponent {
           title: 'Terms of Service — Vouxe',
           builder: (context, state) => const VouxeTermsPage(),
         ),
-        Route(
-          path: '/bettertoday',
-          title: betterTodayPageTitle,
-          builder: (context, state) => const BetterTodayPage(),
-        ),
+        for (final copy in betterTodayLanguages)
+          Route(
+            path: copy.path,
+            title: copy.pageTitle,
+            builder: (context, state) => BetterTodayPage(copy: copy),
+          ),
         Route(
           path: '/bettertoday/privacy-policy',
           title: 'Privacy Policy — Better Today',

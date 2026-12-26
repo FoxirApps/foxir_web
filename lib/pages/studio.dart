@@ -75,7 +75,7 @@ const _facts = [
 const _studioApps = [
   (name: 'Paximus', category: 'Mental wellness', url: '/paximus'),
   (name: 'Vouxe', category: 'Challenge tracker', url: '/vouxe'),
-  (name: 'Better Today', category: 'Daily reflection', url: '/bettertoday'),
+  (name: 'Better Today?', category: 'Daily growth', url: '/bettertoday'),
 ];
 
 /// Brand-first story of how Foxir explores, builds, and evolves products.

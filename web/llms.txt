@@ -1,0 +1,33 @@
+# Foxir Apps
+
+> Foxir Apps is an independent studio that makes mobile apps for iPhone and Android: Better Today?, Paximus and Vouxe.
+
+## Apps
+
+- [Better Today?](https://foxirapps.co/bettertoday): A habit tracker and daily journal app built around one question, "Did you get better today?"
+- [Paximus](https://foxirapps.co/paximus): A private companion for recognizing OCD and anxiety patterns with greater clarity.
+- [Vouxe](https://foxirapps.co/vouxe): A focused challenge tracker for turning personal commitments into lasting momentum.
+
+## Better Today? in facts
+
+- What it is: You answer one question a day with yes or no, choose the areas you worked on (exercise, reading, health, learning, relationships, career or one of your own) and add a short note if you like.
+- Weekly emblem: Every logged day adds a colored piece to the week's crystal emblem. Monday to Saturday are the pieces, Sunday lights the star in the middle. A day answered with no counts as logged too.
+- Your masterpiece: All weekly emblems of the year on one screen, month by month.
+- Analytics: Which days go better, the rhythm of the week and how each area changes over time.
+- Letters: A promise to your future self, sealed until a day you choose.
+- Who it is for: People who want a simple journal for personal growth, or who are tired of habit trackers that turn into endless checklists.
+- Platforms: iPhone and Android.
+- Languages: 22, among them English, Turkish, German, French, Spanish, Portuguese, Arabic, Hindi, Japanese, Korean and Chinese.
+- Price: It requires a subscription, monthly or yearly. The yearly plan has a 7-day free trial for new subscribers. The stores show current prices.
+- App Store: https://apps.apple.com/us/app/better-today-daily-growth/id6748441674
+- Google Play: https://play.google.com/store/apps/details?id=com.foxir.bettertoday
+- This page in other languages: [Türkçe](https://foxirapps.co/bettertoday/tr), [Deutsch](https://foxirapps.co/bettertoday/de), [Español](https://foxirapps.co/bettertoday/es), [Français](https://foxirapps.co/bettertoday/fr), [Italiano](https://foxirapps.co/bettertoday/it), [Português](https://foxirapps.co/bettertoday/pt-br), [Polski](https://foxirapps.co/bettertoday/pl), [日本語](https://foxirapps.co/bettertoday/ja), [한국어](https://foxirapps.co/bettertoday/ko)
+
+## Policies
+
+- [Better Today? privacy policy](https://foxirapps.co/bettertoday/privacy-policy)
+- [Better Today? terms of service](https://foxirapps.co/bettertoday/terms-of-service)
+
+## Contact
+
+- [Contact Foxir Apps](https://foxirapps.co/contact)

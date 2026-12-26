@@ -2,110 +2,124 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../../constants/theme.dart';
-import '../common/foxir_home_link.dart';
+import '../../l10n/better_today/better_today_languages.dart';
+import 'language_menu.dart';
 
-/// Sticky header: logo | primary download CTA.
+/// Header of the landing page and the app's legal pages: logo | links.
+///
+/// Stays at the top while the page scrolls, so the download is always at hand.
 class Header extends StatelessComponent {
-  const Header({super.key});
+  const Header({this.copy = betterTodayEn, this.showLanguages = false, super.key});
+
+  final BetterTodayCopy copy;
+
+  /// Off on the legal pages, which are in English only.
+  final bool showLanguages;
 
   @override
   Component build(BuildContext context) {
     return header([
-      div(classes: 'container header-inner', [
-        div(classes: 'header-brands', [
-          const FoxirHomeLink(),
-          span(classes: 'brand-divider', [.text('/')]),
-          a(classes: 'brand', href: '/bettertoday#top', [
-            img(src: betterTodayIconSrc, alt: 'Better Today? logo', width: 34, height: 34),
-            span([.text('Better Today?')]),
-          ]),
+      div(classes: 'wrap header-inner', [
+        a(classes: 'brand', href: '${copy.path}#top', [
+          img(src: betterTodayIconSrc, alt: '', width: 40, height: 40),
+          span([.text('Better Today?')]),
         ]),
-        a(classes: 'header-cta', href: '/bettertoday#download', [
-          span([.text('Get Better Today')]),
-          span(classes: 'header-cta-icon', [.text('\u2192')]),
-        ]),
+        nav(
+          classes: 'header-links',
+          attributes: const {'aria-label': 'Better Today?'},
+          [
+            a(classes: 'header-features', href: '${copy.path}#features', [.text(copy.navFeatures)]),
+            if (showLanguages) LanguageMenu(copy: copy),
+            a(classes: 'header-cta', href: '${copy.path}#download', [.text(copy.navGetApp)]),
+          ],
+        ),
       ]),
     ]);
   }
 
   @css
   static List<StyleRule> get styles => [
-    css('.bettertoday header', [
+    css('.bettertoday header').styles(
+      position: const .sticky(top: .zero),
+      zIndex: const ZIndex(10),
+      // The page's own ground, thinned: unseen at the top, a veil further down.
+      backgroundColor: const Color('#16161ad6'),
+      raw: {
+        '-webkit-backdrop-filter': 'blur(18px)',
+        'backdrop-filter': 'blur(18px)',
+      },
+    ),
+    css('.bettertoday :is(#features, #download)').styles(raw: {'scroll-margin-top': '72px'}),
+    css('.bettertoday .header-inner', [
       css('&').styles(
-        position: .sticky(top: .zero),
-        zIndex: const ZIndex(10),
-        border: const Border.only(
-          bottom: BorderSide(style: .solid, color: betterHairline, width: Unit.pixels(1)),
-        ),
-        backgroundColor: const Color('#07090cdb'),
-        backdropFilter: const Filter.blur(Unit.pixels(22)),
-        raw: {
-          'box-shadow': '0 12px 40px rgba(0, 0, 0, 0.18)',
-        },
-      ),
-      css('.header-inner').styles(
         display: .flex,
-        height: 64.px,
-        alignItems: .center,
-        gap: .all(12.px),
         justifyContent: .spaceBetween,
+        alignItems: .center,
+        gap: .all(16.px),
+        raw: {'padding-block': '14px'},
       ),
       css('.brand', [
         css('&').styles(
           display: .flex,
           alignItems: .center,
-          gap: .all(10.px),
-          color: betterInk,
-          fontSize: 1.125.rem,
-          fontWeight: .w700,
+          gap: .all(12.px),
+          fontFamily: const .list([FontFamily('Roboto Slab'), FontFamilies.serif]),
+          fontSize: 1.1875.rem,
+          fontWeight: .w600,
           whiteSpace: .noWrap,
         ),
-        css('img').styles(raw: {'object-fit': 'contain'}),
+        css('img').styles(radius: .circular(10.px)),
       ]),
+      css('.header-links').styles(
+        display: .flex,
+        position: const .relative(),
+        zIndex: const ZIndex(2),
+        alignItems: .center,
+        gap: .all(6.px),
+      ),
+      css('.header-links > a').styles(
+        display: .flex,
+        minHeight: 44.px,
+        alignItems: .center,
+        fontWeight: .w500,
+        whiteSpace: .noWrap,
+      ),
+      css('.header-links .header-features').styles(display: .none),
+      css('.header-features:hover').styles(color: betterAccent),
       css('.header-cta', [
         css('&').styles(
-          display: .flex,
-          padding: .symmetric(vertical: 10.px, horizontal: 16.px),
-          color: betterBg,
-          backgroundColor: betterAccent,
+          padding: .symmetric(horizontal: 22.px),
           radius: .circular(999.px),
-          alignItems: .center,
-          gap: .all(8.px),
-          fontSize: 0.875.rem,
-          fontWeight: .w700,
-          lineHeight: 1.em,
-          letterSpacing: (-0.01).em,
-          whiteSpace: .noWrap,
-          raw: {
-            'box-shadow': '0 8px 24px rgba(255, 215, 0, 0.2)',
-            'transition': 'transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease',
-          },
+          transition: const Transition('background-color', duration: Duration(milliseconds: 160)),
+          color: betterOnAccent,
+          fontWeight: .w600,
+          backgroundColor: betterAccent,
         ),
-        css('&:hover').styles(
-          backgroundColor: const Color('#ffe54d'),
-          raw: {
-            'transform': 'translateY(-1px)',
-            'box-shadow': '0 12px 30px rgba(255, 215, 0, 0.3)',
-          },
-        ),
-        css('&:focus-visible').styles(
-          raw: {
-            'outline': '3px solid rgba(255, 215, 0, 0.32)',
-            'outline-offset': '3px',
-          },
+        css('&:hover').styles(backgroundColor: const Color('#f6d9ac')),
+      ]),
+    ]),
+    css.media(const MediaQuery.screen(maxWidth: Unit.pixels(479)), [
+      css('.bettertoday .header-inner', [
+        css('&').styles(gap: .all(8.px)),
+        css('.brand').styles(gap: .all(9.px), fontSize: 1.0625.rem),
+        css('.brand img').styles(width: 34.px, height: 34.px),
+        css('.header-links .header-cta').styles(
+          padding: .symmetric(horizontal: 15.px),
+          fontSize: 0.9375.rem,
         ),
       ]),
-      css('.header-cta-icon').styles(
-        fontSize: 1.rem,
-        lineHeight: 1.em,
-        raw: {'transition': 'transform 180ms ease'},
-      ),
-      css('.header-cta:hover .header-cta-icon').styles(
-        raw: {'transform': 'translateX(2px)'},
-      ),
     ]),
-    css.media(MediaQuery.screen(maxWidth: Unit.pixels(359)), [
-      css('.bettertoday header .brand span').styles(display: .none),
+    css.media(const MediaQuery.screen(maxWidth: Unit.pixels(379)), [
+      css('.bettertoday .header-inner', [
+        css('.brand').styles(gap: .all(7.px), fontSize: 1.rem),
+        css('.brand img').styles(width: 28.px, height: 28.px),
+        css('.header-links').styles(gap: .all(Unit.zero)),
+        css('.header-links .header-cta').styles(padding: .symmetric(horizontal: 13.px)),
+      ]),
+    ]),
+    css.media(betterWide, [
+      css('.bettertoday .header-inner .header-links').styles(gap: .all(28.px)),
+      css('.bettertoday .header-inner .header-links .header-features').styles(display: .flex),
     ]),
   ];
 }
