@@ -37,13 +37,14 @@ const betterPrivacy = LegalDocument(
           'Time Zone',
           'We save the time zone of your phone with your account and your check-ins, and '
           'the hour of a check-in, so that your days and streaks follow your own '
-          'calendar. We do not collect your location.',
+          'calendar. The App never asks for access to your location.',
         ),
         LegalTerm(
           'Subscription Information',
           'This includes your plan, purchase history, and subscription status, processed '
           'through the App Store, Google Play, and RevenueCat. Card and payment details '
-          'stay with Apple or Google. We never receive them.',
+          'stay with Apple or Google. We never receive them. RevenueCat works out your '
+          'country from your IP address.',
         ),
         LegalTerm(
           'Messages to Us',
@@ -78,7 +79,9 @@ const betterPrivacy = LegalDocument(
           'The App also uses Firebase Analytics by Google, which automatically records '
           'events such as app opens, sessions, updates, and in-app purchases under its '
           'own identifier for the App on your device. On Android this can include the '
-          'advertising ID. We do not add your account, name, or entries to it.',
+          'advertising ID. Google also works out an approximate location, such as your '
+          'country and city, from your IP address. We do not add your account, name, or '
+          'entries to it.',
         ),
       ],
     ),
