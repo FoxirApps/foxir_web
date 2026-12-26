@@ -2,7 +2,7 @@ import 'legal_document.dart';
 
 const betterPrivacy = LegalDocument(
   title: 'Privacy Policy for Better Today Mobile App',
-  lastUpdated: 'January 2025',
+  lastUpdated: 'December 2026',
   sections: [
     LegalSection(
       heading: 'Introduction',
@@ -20,18 +20,65 @@ const betterPrivacy = LegalDocument(
       blocks: [
         LegalParagraph('We collect the following types of information:'),
         LegalTerm(
-          'Personal Information',
-          'This includes your name, email address, phone number, billing and subscription '
-          'data (processed via App Store, Google Play, or RevenueCat), daily improvement '
-          'entries and reflections, and authentication IDs (like Firebase UID, Apple ID, '
-          'or Google ID). This information is provided directly by you during registration, '
-          'purchases, or while using App features.',
+          'Account Information',
+          'You can use the App with a guest account, which only has a random account ID. '
+          'If you sign in with Apple, Google, or an email address, we also receive your '
+          'email address and, where the service provides them, your name and profile '
+          'picture. The name and the picture you choose in the App are saved with your '
+          'account.',
         ),
         LegalTerm(
-          'Non-Personal/Device Information',
+          'Your Entries',
+          'This includes your daily answers, focus areas, notes, the promise you write '
+          'when you start, and the letters you write to your future self, together with '
+          'their dates and how you say a promise went.',
+        ),
+        LegalTerm(
+          'Time Zone',
+          'We save the time zone of your phone with your account and your check-ins, and '
+          'the hour of a check-in, so that your days and streaks follow your own '
+          'calendar. We do not collect your location.',
+        ),
+        LegalTerm(
+          'Subscription Information',
+          'This includes your plan, purchase history, and subscription status, processed '
+          'through the App Store, Google Play, and RevenueCat. Card and payment details '
+          'stay with Apple or Google. We never receive them.',
+        ),
+        LegalTerm(
+          'Messages to Us',
+          'When you send feedback in the App, we receive your message together with your '
+          'name, email address, account ID, platform, and app version.',
+        ),
+        LegalTerm(
+          'Device Information',
           'This includes device model, operating system version, app version, language '
-          'preferences, and anonymized usage analytics. These are collected automatically '
-          'through the App’s SDKs and analytics tools, such as Firebase Analytics.',
+          'and region settings, and crash reports. We do not add your account or your '
+          'entries to crash reports.',
+        ),
+        LegalTerm(
+          'Notifications',
+          'OneSignal processes your account ID and device information such as model, '
+          'language, and time zone. If you allow notifications, it also processes the '
+          'push token of your device.',
+        ),
+        LegalTerm(
+          'Anonymous Usage Statistics',
+          'From version 2.0 on, we count which steps are used in the App, such as '
+          'onboarding pages, screens opened, whether a check-in was saved, and whether a '
+          'plan was viewed or purchased, together with the app language and the region '
+          'set on your phone. We use Mixpanel for this and store the statistics in the '
+          'European Union. They are recorded under a random ID that is not linked to '
+          'your account, is not used in other apps or for advertising, and is replaced '
+          'after 13 months at the latest. They never contain your name, email address, '
+          'daily answers, focus areas, notes, or letters.',
+        ),
+        LegalTerm(
+          'Firebase Analytics',
+          'The App also uses Firebase Analytics by Google, which automatically records '
+          'events such as app opens, sessions, updates, and in-app purchases under its '
+          'own identifier for the App on your device. On Android this can include the '
+          'advertising ID. We do not add your account, name, or entries to it.',
         ),
       ],
     ),
@@ -41,30 +88,29 @@ const betterPrivacy = LegalDocument(
         LegalParagraph('We use the collected information for the following purposes:'),
         LegalTerm(
           'Core Functionality',
-          'Personal data is used to track your daily improvement journey, display your '
-          'progress calendar, maintain your streak counts, and sync data across your '
-          'devices to support your long-term growth.',
+          'Personal data is used to save your daily check-ins, display your progress, '
+          'maintain your streak counts, keep your letters until you open them, and sync '
+          'data across your devices.',
         ),
         LegalTerm(
           'Account and Subscription Management',
-          'Personal data is used to process payments, verify subscription entitlements, '
-          'and restore purchases for premium features.',
+          'Personal data is used to verify your subscription and restore purchases. '
+          'Payments are processed by Apple or Google.',
         ),
         LegalTerm(
           'Personalization and Growth Insights',
-          'Both personal and non-personal data are used to provide personalized daily '
-          'prompts, suggest improvement areas, and offer motivational content inspired '
-          'by the Mamba Mentality philosophy.',
+          'Your entries are used to show you your own calendar, emblems, and analyses. '
+          'They are not used for advertising.',
         ),
         LegalTerm(
           'App Improvement and Analytics',
-          'Non-personal data is used for crash reporting and analyzing feature usage '
-          'trends to improve the App’s ability to support your daily improvement journey.',
+          'Non-personal data is used for crash reporting and for anonymous statistics on '
+          'how the App is used, so that we can improve it.',
         ),
         LegalTerm(
           'Communications',
-          'Personal data is used to send service-related emails, optional newsletters, '
-          'or to provide customer support.',
+          'Personal data is used to send notifications if you allow them, to send '
+          'service-related and optional emails, and to provide customer support.',
         ),
         LegalParagraph('We do not sell your personal information.'),
       ],
@@ -86,18 +132,28 @@ const betterPrivacy = LegalDocument(
         LegalParagraph('We may share your information in the following cases:'),
         LegalTerm(
           'Service Providers',
-          'We share data with trusted processors necessary to operate Better Today, '
-          'such as Firebase for hosting and authentication, RevenueCat for subscriptions, '
-          'and OneSignal for push notifications.',
-        ),
-        LegalTerm(
-          'Aggregated Statistics',
-          'Non-identifiable analytics may be shared with partners for statistical purposes.',
+          'We share data with trusted processors necessary to operate Better Today: '
+          'Google Firebase for hosting, authentication, crash reports, and app settings, '
+          'RevenueCat for subscriptions, OneSignal for push notifications, and Mixpanel '
+          'and Firebase Analytics for usage statistics. The App also loads its '
+          'handwriting font from Google Fonts, which receives your IP address when the '
+          'font is downloaded.',
         ),
         LegalTerm(
           'Legal Requirements',
           'We may disclose information if required by law, court order, or to protect '
           'our legal rights.',
+        ),
+      ],
+    ),
+    LegalSection(
+      heading: 'Where Your Data Is Stored',
+      blocks: [
+        LegalParagraph(
+          'Your account and entries are stored in Google Cloud data centers in the '
+          'European Union. Our service providers may also process data in other '
+          'countries, including the United States, under the safeguards described in '
+          'their own data protection terms.',
         ),
       ],
     ),
@@ -114,13 +170,16 @@ const betterPrivacy = LegalDocument(
     LegalSection(
       heading: 'Security Measures',
       blocks: [
-        LegalParagraph('We implement the following security measures to protect your data:'),
+        LegalParagraph('We use the following measures to protect your data:'),
         LegalBullets([
-          'End-to-end TLS encryption for data in transit.',
-          'AES-256 encryption for personal improvement data stored in Firebase Storage.',
-          'Role-based access controls and periodic security audits.',
-          'Your daily improvement entries and reflections are stored in private, non-public buckets.',
+          'Data is encrypted in transit (TLS).',
+          'Your account and entries are encrypted at rest (AES-256) in Google Cloud Firestore.',
+          'Access rules let only your own account read your entries and letters through the App.',
         ]),
+        LegalParagraph(
+          'No method of storage or transmission is completely secure, so we cannot '
+          'guarantee absolute security.',
+        ),
       ],
     ),
     LegalSection(
@@ -128,18 +187,32 @@ const betterPrivacy = LegalDocument(
       blocks: [
         LegalTerm(
           'Active Account',
-          'Your data is retained as long as your account remains active to support your '
-          'long-term improvement journey.',
-        ),
-        LegalTerm(
-          'Backups',
-          'Encrypted backups may persist for up to 90 days after account deletion for '
-          'disaster-recovery purposes.',
+          'Your data is retained as long as your account remains active.',
         ),
         LegalTerm(
           'Deletion Request',
-          'You can delete your account at any time through App Settings or by emailing us. '
-          'We process email deletion requests within 30 days.',
+          'You can delete your account at any time in the App under Settings or by '
+          'emailing us. We process email deletion requests within 30 days.',
+        ),
+        LegalTerm(
+          'What Is Deleted',
+          'Deleting your account permanently removes your profile, check-ins, notes, '
+          'promises, letters, and the feedback you sent from our database. If a '
+          'technical backup exists at that time, the copy in it is removed within 90 '
+          'days.',
+        ),
+        LegalTerm(
+          'What May Remain',
+          'Apple, Google, and RevenueCat keep purchase records, and OneSignal may keep a '
+          'device record that is no longer signed in to your account. You can email us '
+          'to have the records we control at RevenueCat and OneSignal deleted as well. '
+          'Deleting your account does not cancel a subscription. Please cancel it in '
+          'your App Store or Google Play settings.',
+        ),
+        LegalTerm(
+          'Anonymous Usage Statistics',
+          'Statistics are not linked to your account, so we cannot find or delete the entries '
+          'of a single person. Deleting your account replaces the random ID on your device.',
         ),
       ],
     ),
@@ -151,7 +224,9 @@ const betterPrivacy = LegalDocument(
           'Access/Export: Request a copy of your data.',
           'Correction: Update your personal details directly in the App.',
           'Deletion: Delete your data as described above.',
-          'Withdraw Consent: Disable analytics and marketing emails through App Settings.',
+          'Usage Statistics: Turn off “Anonymous usage data” at any time in the App under Settings (version 2.0 and later). This also turns off Firebase Analytics.',
+          'Notifications: Turn notifications off in the App under Settings or in your device settings.',
+          'Emails: Unsubscribe from optional emails by contacting us at the address below.',
           'Opt-Out of Cookies: Adjust browser settings on the Website (note that some features may not work without cookies).',
         ]),
       ],
@@ -184,7 +259,7 @@ const betterPrivacy = LegalDocument(
         ),
         LegalParagraph('Foxir Apps'),
         LegalParagraph('Email: foxirapps@gmail.com'),
-        LegalParagraph('© 2025 Foxir Apps. All rights reserved.'),
+        LegalParagraph('© 2026 Foxir Apps. All rights reserved.'),
       ],
     ),
   ],

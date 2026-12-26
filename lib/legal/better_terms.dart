@@ -2,7 +2,7 @@ import 'legal_document.dart';
 
 const betterTerms = LegalDocument(
   title: 'Terms of Service for Better Today Mobile App',
-  lastUpdated: 'January 2025',
+  lastUpdated: 'December 2026',
   sections: [
     LegalSection(
       heading: 'Agreement',
@@ -27,9 +27,12 @@ const betterTerms = LegalDocument(
         ),
         LegalTerm(
           'Account Registration',
-          'Some App features require you to create an account. You must provide accurate '
-          'and complete information, keep your account credentials confidential, and notify '
-          'us immediately of any unauthorized use by emailing foxirapps@gmail.com.',
+          'You can start with a guest account and later connect it to Apple, Google, or '
+          'an email address. We may not be able to restore the data of a guest account '
+          'that was never connected, for example after you change your phone or remove '
+          'the App. If you connect an account, you must provide accurate information, '
+          'keep your account credentials confidential, and notify us immediately of any '
+          'unauthorized use by emailing foxirapps@gmail.com.',
         ),
         LegalTerm(
           'Acceptable Use',
@@ -56,6 +59,17 @@ const betterTerms = LegalDocument(
       ],
     ),
     LegalSection(
+      heading: 'Your Content',
+      blocks: [
+        LegalParagraph(
+          'The notes, promises, and letters you write in the App belong to you. You '
+          'allow us to store and process them only to provide the App to you, as '
+          'described in the Privacy Policy. Deleting your account permanently deletes '
+          'them, including letters you have not opened yet.',
+        ),
+      ],
+    ),
+    LegalSection(
       heading: 'Privacy',
       blocks: [
         LegalParagraph(
@@ -69,19 +83,23 @@ const betterTerms = LegalDocument(
       blocks: [
         LegalTerm(
           'Subscription Options',
-          'The App offers monthly, yearly, and lifetime subscription plans to unlock '
-          'premium features that support your daily improvement journey.',
+          'Using the App requires a subscription. Depending on your app version, '
+          'country, and store, we offer weekly, monthly, or yearly plans. The plans and '
+          'prices available to you are shown in the App before you buy.',
         ),
         LegalTerm(
           'Free Trials',
-          'If you do not cancel a free trial at least 24 hours before it ends, it will '
-          'automatically convert to a paid subscription.',
+          'Some plans start with a free trial for new subscribers. Whether you can get a '
+          'trial and how long it lasts are shown before you confirm. If you do not '
+          'cancel a free trial at least 24 hours before it ends, it will automatically '
+          'convert to a paid subscription.',
         ),
         LegalTerm(
           'Billing & Renewal',
           'Payments are charged to your Apple or Google account upon confirmation of '
-          'purchase. Subscriptions renew automatically unless canceled through your store '
-          'settings before the current period ends.',
+          'purchase. Subscriptions renew automatically unless canceled through your '
+          'store settings before the current period ends. Deleting the App or your '
+          'account does not cancel a subscription.',
         ),
         LegalTerm(
           'Price Changes',
@@ -105,8 +123,9 @@ const betterTerms = LegalDocument(
         ),
         LegalTerm(
           'Third-Party Services',
-          'The App integrates third-party services such as Firebase, RevenueCat, and '
-          'OneSignal. We are not responsible for their content or policies.',
+          'The App integrates third-party services such as Firebase, RevenueCat, '
+          'OneSignal, and Mixpanel. We are not responsible for their content or '
+          'policies.',
         ),
         LegalTerm(
           'Disclaimer of Warranties',
@@ -167,7 +186,7 @@ const betterTerms = LegalDocument(
           'For questions or concerns about these Terms, please contact us at:',
         ),
         LegalParagraph('Email: foxirapps@gmail.com'),
-        LegalParagraph('© 2025 Foxir Apps. All rights reserved.'),
+        LegalParagraph('© 2026 Foxir Apps. All rights reserved.'),
       ],
     ),
   ],
