@@ -1,31 +1,34 @@
+import 'dart:convert';
+
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../components/foxir/foxir_arrow.dart';
-import '../components/foxir/foxir_header.dart';
 import '../components/foxir/foxir_hero.dart';
 import '../components/foxir/foxir_screen.dart';
-import '../components/foxir/metadata.dart';
 import '../constants/theme.dart';
+import '../l10n/foxir/foxir_copy.dart';
 
-/// Contact page, served at `/contact`: an email address and a message, sent
-/// through Web3Forms.
+/// Contact page: an email address and a message, sent through Web3Forms. Served
+/// at `/contact` in English and at `/tr/contact` and so on in the other
+/// languages.
 ///
 /// Without JavaScript the form posts itself and the browser checks the fields.
 class ContactPage extends StatelessComponent {
-  const ContactPage({super.key});
+  const ContactPage({required this.copy, super.key});
+
+  final FoxirCopy copy;
 
   @override
   Component build(BuildContext context) {
     return FoxirScreen(
-      metadata: const FoxirMetadata.contact(),
-      header: const FoxirHeader(isContactPage: true),
-      classes: 'contact-page',
+      copy: copy,
+      isContactPage: true,
       children: [
-        const FoxirHero(accent: 'Say hello.', rest: 'We’re all ears.'),
+        FoxirHero(headline: copy.contactHeadline, fit: copy.contactFit),
         section(
           classes: 'contact',
-          attributes: const {'aria-label': 'Contact form'},
+          attributes: {'aria-label': copy.navContact},
           [
             form(
               id: 'contact-form',
@@ -42,13 +45,13 @@ class ContactPage extends StatelessComponent {
                 ),
                 _field(
                   id: 'contact-email',
-                  name: 'Email',
-                  control: const input(
+                  name: copy.email,
+                  control: input(
                     type: .email,
                     id: 'contact-email',
                     name: 'email',
                     attributes: {
-                      'placeholder': 'you@example.com',
+                      'placeholder': copy.emailPlaceholder,
                       'autocomplete': 'email',
                       'required': '',
                       'aria-labelledby': 'contact-email-name',
@@ -58,13 +61,13 @@ class ContactPage extends StatelessComponent {
                 ),
                 _field(
                   id: 'contact-message',
-                  name: 'Message',
-                  control: const textarea(
+                  name: copy.message,
+                  control: textarea(
                     id: 'contact-message',
                     name: 'message',
                     rows: 1,
                     required: true,
-                    placeholder: 'An idea, a bug, or just hi.',
+                    placeholder: copy.messagePlaceholder,
                     attributes: {
                       'maxlength': '5000',
                       'aria-labelledby': 'contact-message-name',
@@ -73,18 +76,18 @@ class ContactPage extends StatelessComponent {
                     [],
                   ),
                 ),
-                const div(classes: 'contact-end', [
+                div(classes: 'contact-end', [
                   p([
-                    .text('Or write to '),
-                    a(classes: 'contact-mail', href: 'mailto:$foxirEmail', [.text(foxirEmail)]),
+                    .text('${copy.orWriteTo} '),
+                    const a(classes: 'contact-mail', href: 'mailto:$foxirEmail', [.text(foxirEmail)]),
                   ]),
                   button(
                     type: .submit,
                     id: 'contact-send',
                     classes: 'contact-button',
                     [
-                      span([.text('Send')]),
-                      FoxirArrow(),
+                      span([.text(copy.send)]),
+                      const FoxirArrow(),
                     ],
                   ),
                 ]),
@@ -96,20 +99,34 @@ class ContactPage extends StatelessComponent {
                 ),
               ],
             ),
-            const div(
+            div(
               id: 'contact-sent',
-              attributes: {'hidden': '', 'tabindex': '-1'},
+              attributes: const {'hidden': '', 'tabindex': '-1'},
               [
                 p(classes: 'contact-reply', [
-                  .text('We’ll write back to '),
-                  strong(id: 'contact-address', []),
+                  .text('${copy.replyTo} '),
+                  const strong(id: 'contact-address', []),
                 ]),
                 div(classes: 'contact-end', [
-                  a(classes: 'contact-button', href: '/', [.text('Back to the apps')]),
+                  a(classes: 'contact-button', href: copy.homePath, [.text(copy.backToApps)]),
                 ]),
               ],
             ),
           ],
+        ),
+        script(
+          id: 'contact-copy',
+          attributes: const {'type': 'application/json'},
+          content: jsonEncode({
+            'send': copy.send,
+            'sending': copy.sending,
+            'emailMissing': copy.emailMissing,
+            'emailWrong': copy.emailWrong,
+            'messageMissing': copy.messageMissing,
+            'failure': copy.failure,
+            'sentFirst': copy.sentHeadline.first,
+            'sentSecond': copy.sentHeadline.second,
+          }),
         ),
         const script(content: _formScript),
       ],
@@ -128,6 +145,7 @@ class ContactPage extends StatelessComponent {
 
   static const _formScript = r'''
 (function () {
+  const copy = JSON.parse(document.getElementById('contact-copy').textContent);
   const form = document.getElementById('contact-form');
   const sent = document.getElementById('contact-sent');
   const send = document.getElementById('contact-send');
@@ -146,7 +164,7 @@ class ContactPage extends StatelessComponent {
 
   function busy(isBusy) {
     send.disabled = isBusy;
-    send.firstElementChild.textContent = isBusy ? 'Sending' : 'Send';
+    send.firstElementChild.textContent = isBusy ? copy.sending : copy.send;
   }
 
   function grow() {
@@ -156,8 +174,8 @@ class ContactPage extends StatelessComponent {
 
   function showSent(address) {
     const headline = document.querySelector('.hero');
-    headline.querySelector('.hero-accent').textContent = 'Got it.';
-    headline.querySelector('.hero-rest').textContent = 'Talk soon.';
+    headline.querySelector('.hero-first').textContent = copy.sentFirst;
+    headline.querySelector('.hero-second').textContent = copy.sentSecond;
     document.getElementById('contact-address').textContent = address;
     form.reset();
     form.hidden = true;
@@ -183,8 +201,8 @@ class ContactPage extends StatelessComponent {
     const isAddress = /^\S+@\S+\.\S+$/.test(address);
     const hasMessage = message.value.trim() !== '';
     failure.textContent = '';
-    explain(email, isAddress ? '' : address ? 'That email doesn’t look right.' : 'Add your email so we can reply.');
-    explain(message, hasMessage ? '' : 'Write a line or two.');
+    explain(email, isAddress ? '' : address ? copy.emailWrong : copy.emailMissing);
+    explain(message, hasMessage ? '' : copy.messageMissing);
     if (!isAddress || !hasMessage) {
       (isAddress ? message : email).focus();
       return;
@@ -205,7 +223,7 @@ class ContactPage extends StatelessComponent {
         showSent(address);
       })
       .catch(() => {
-        failure.textContent = 'That didn’t go through. Please try again, or write to us by email.';
+        failure.textContent = copy.failure;
       })
       .finally(() => busy(false));
   });
@@ -225,7 +243,7 @@ class ContactPage extends StatelessComponent {
   static List<StyleRule> get styles => [
     // One size down from the home page, for the longer second line.
     css('.foxir.contact-page .hero').styles(
-      raw: {'font-size': 'min(11.6vw, clamp(62px, 8.2vw, 118px))'},
+      raw: {'font-size': 'min(var(--fit) * 0.116 * min(100vw, 1440px), clamp(62px, 8.2vw, var(--cap)))'},
     ),
     css('.foxir .contact', [
       css('&').styles(

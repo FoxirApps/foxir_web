@@ -1,9 +1,9 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
-import 'components/foxir/metadata.dart';
 import 'components/paximus/metadata.dart';
 import 'l10n/better_today/better_today_languages.dart';
+import 'l10n/foxir/foxir_languages.dart';
 import 'pages/bettertoday.dart';
 import 'pages/contact.dart';
 import 'pages/home.dart';
@@ -19,16 +19,18 @@ class App extends StatelessComponent {
   Component build(BuildContext context) {
     return Router(
       routes: [
-        Route(
-          path: '/',
-          title: foxirHomeTitle,
-          builder: (context, state) => const HomePage(),
-        ),
-        Route(
-          path: '/contact',
-          title: foxirContactTitle,
-          builder: (context, state) => const ContactPage(),
-        ),
+        for (final copy in foxirLanguages) ...[
+          Route(
+            path: copy.homePath,
+            title: copy.homeTitle,
+            builder: (context, state) => HomePage(copy: copy),
+          ),
+          Route(
+            path: copy.contactPath,
+            title: copy.contactTitle,
+            builder: (context, state) => ContactPage(copy: copy),
+          ),
+        ],
         Route(
           path: '/paximus',
           title: paximusPageTitle,

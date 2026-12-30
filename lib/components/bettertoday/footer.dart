@@ -14,7 +14,7 @@ class Footer extends StatelessComponent {
   Component build(BuildContext context) {
     return footer([
       div(classes: 'wrap footer-inner', [
-        a(href: '/', [.text(copy.madeBy)]),
+        a(href: copy.foxirPath, [.text(copy.madeBy)]),
         nav(
           attributes: const {'aria-label': 'Legal'},
           [

@@ -5,13 +5,16 @@ import '../foxir/foxir_mark.dart';
 
 /// Compact breadcrumb link back to the Foxir Apps home page.
 final class FoxirHomeLink extends StatelessComponent {
-  const FoxirHomeLink({super.key});
+  const FoxirHomeLink({this.href = '/', super.key});
+
+  /// The home page in the language of the page the link is on.
+  final String href;
 
   @override
   Component build(BuildContext context) {
     return a(
       classes: 'foxir-home-link',
-      href: '/',
+      href: href,
       // The name alone, so it reads the same on the translated pages.
       attributes: const {'aria-label': 'Foxir Apps'},
       [

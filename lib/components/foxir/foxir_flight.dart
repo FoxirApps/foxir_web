@@ -39,7 +39,8 @@ class FoxirFlight extends StatelessComponent {
   if (!mark || !slogan) return;
 
   const brand = mark.closest('a');
-  const isHome = brand.pathname === location.pathname;
+  const plain = (path) => path.replace(/(.)\/$/, '$1');
+  const isHome = plain(brand.pathname) === plain(location.pathname);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const VISIT_KEY = 'foxir-flight';
 

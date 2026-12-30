@@ -55,6 +55,8 @@ const foxirRule = Color('#4a3a35');
 /// Headline typeface of the Foxir pages.
 const foxirDisplayFont = FontFamily.list([
   FontFamily('Hanken Grotesk'),
+  FontFamily('Noto Sans JP'),
+  FontFamily('Noto Sans KR'),
   FontFamilies.sansSerif,
 ]);
 

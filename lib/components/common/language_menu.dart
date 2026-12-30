@@ -2,43 +2,52 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../../constants/theme.dart';
-import '../../l10n/better_today/better_today_languages.dart';
+
+/// A language in its own words, and the address of the page in it.
+typedef LanguageLink = ({String locale, String name, String path});
 
 /// The page's languages in a menu that opens from the header.
 ///
 /// A native `details` element, so it works without scripts and its links are
 /// there for search engines while it is closed. It hangs from the nearest
 /// positioned parent, the header's group of links.
+///
+/// Takes its look from the page around it through `--menu-*` properties.
 class LanguageMenu extends StatelessComponent {
-  const LanguageMenu({required this.copy, super.key});
+  const LanguageMenu({required this.languages, required this.current, super.key});
 
-  final BetterTodayCopy copy;
+  final List<LanguageLink> languages;
+
+  /// Locale of the page the menu is on.
+  final String current;
 
   @override
   Component build(BuildContext context) {
+    final name = languages.firstWhere((language) => language.locale == current).name;
+
     return .fragment([
       details(id: 'language-menu', classes: 'language-menu', [
         summary(
-          attributes: {'aria-label': 'Language: ${copy.languageName}'},
+          attributes: {'aria-label': 'Language: $name'},
           [
             _icon(
               'M8 1.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M1.5 8h13M8 1.5c4.4 4 4.4 9 0 13M8 1.5c-4.4 4-4.4 9 0 13',
               20,
             ),
-            span([.text(copy.languageName)]),
+            span([.text(name)]),
             _icon('M4 6.5l4 4l4-4', 14),
           ],
         ),
         div(classes: 'language-list', [
-          for (final language in betterTodayLanguages)
+          for (final language in languages)
             a(
               href: language.path,
               attributes: {
                 'lang': language.locale,
                 'hreflang': language.locale,
-                if (language.locale == copy.locale) 'aria-current': 'true',
+                if (language.locale == current) 'aria-current': 'true',
               },
-              [.text(language.languageName)],
+              [.text(language.name)],
             ),
         ]),
       ]),
@@ -81,26 +90,25 @@ class LanguageMenu extends StatelessComponent {
 
   @css
   static List<StyleRule> get styles => [
-    css('.bettertoday .language-menu', [
+    css('.language-menu', [
       css('summary', [
         css('&').styles(
           display: .flex,
           minWidth: 44.px,
           minHeight: 44.px,
-          radius: .circular(999.px),
           cursor: .pointer,
           justifyContent: .center,
           alignItems: .center,
           gap: .all(8.px),
           fontWeight: .w500,
           whiteSpace: .noWrap,
-          raw: {'list-style': 'none'},
+          raw: {'list-style': 'none', 'border-radius': 'var(--menu-button-radius)'},
         ),
         css('&::-webkit-details-marker').styles(display: .none),
-        css('&:hover').styles(color: betterAccent),
+        css('&:hover').styles(raw: {'color': 'var(--menu-accent)'}),
         css('&:focus-visible').styles(
           raw: {
-            'outline': '3px solid ${betterAccent.value}',
+            'outline': '3px solid var(--menu-accent)',
             'outline-offset': '2px',
           },
         ),
@@ -109,17 +117,17 @@ class LanguageMenu extends StatelessComponent {
         css('span').styles(display: .none),
         css('svg:last-child').styles(display: .none),
       ]),
-      css('&[open] summary').styles(color: betterAccent),
+      css('&[open] summary').styles(raw: {'color': 'var(--menu-accent)'}),
       css('.language-list').styles(
         display: .grid,
         position: .absolute(top: 100.percent, right: .zero),
         zIndex: const ZIndex(2),
         padding: .all(10.px),
         margin: .only(top: 10.px),
-        border: const .all(style: .solid, color: betterHairline, width: Unit.pixels(1)),
-        radius: .circular(18.px),
-        backgroundColor: const Color('#1f1f25'),
         raw: {
+          'border': '1px solid var(--menu-line)',
+          'border-radius': 'var(--menu-radius)',
+          'background': 'var(--menu-ground)',
           'width': 'min(320px, 100vw - 40px)',
           'grid-template-columns': '1fr 1fr',
           'box-shadow': '0 24px 60px rgba(0, 0, 0, 0.55)',
@@ -130,17 +138,17 @@ class LanguageMenu extends StatelessComponent {
           display: .flex,
           minHeight: 44.px,
           padding: .symmetric(horizontal: 14.px),
-          radius: .circular(10.px),
           alignItems: .center,
           fontWeight: .w500,
+          raw: {'border-radius': 'var(--menu-item-radius)'},
         ),
-        css('&:hover').styles(backgroundColor: betterHairline),
-        css('&[aria-current]').styles(color: betterAccent),
+        css('&:hover').styles(raw: {'background': 'var(--menu-line)'}),
+        css('&[aria-current]').styles(raw: {'color': 'var(--menu-accent)'}),
       ]),
     ]),
     css.media(betterWide, [
-      css('.bettertoday .language-menu summary span').styles(display: .inline),
-      css('.bettertoday .language-menu summary svg:last-child').styles(display: .block),
+      css('.language-menu summary span').styles(display: .inline),
+      css('.language-menu summary svg:last-child').styles(display: .block),
     ]),
   ];
 }

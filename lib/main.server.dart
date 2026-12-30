@@ -8,8 +8,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 import 'app.dart';
-import 'components/foxir/metadata.dart';
 import 'constants/theme.dart';
+import 'l10n/foxir/foxir_en.dart';
 
 // This file is generated automatically by Jaspr, do not remove or edit.
 import 'main.server.options.dart';
@@ -32,7 +32,7 @@ void main() {
 
   runApp(
     Document(
-      title: foxirHomeTitle,
+      title: foxirEn.homeTitle,
       lang: 'en',
       meta: {
         'theme-color': '#0e0e0e',

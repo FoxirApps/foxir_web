@@ -13,8 +13,6 @@ import 'package:foxir_web/components/bettertoday/feature_copy.dart'
 import 'package:foxir_web/components/bettertoday/footer.dart' as _footer;
 import 'package:foxir_web/components/bettertoday/header.dart' as _header;
 import 'package:foxir_web/components/bettertoday/hero.dart' as _hero;
-import 'package:foxir_web/components/bettertoday/language_menu.dart'
-    as _language_menu;
 import 'package:foxir_web/components/bettertoday/language_offer.dart'
     as _language_offer;
 import 'package:foxir_web/components/bettertoday/letters.dart' as _letters;
@@ -24,6 +22,8 @@ import 'package:foxir_web/components/bettertoday/week_emblem.dart'
     as _week_emblem;
 import 'package:foxir_web/components/common/foxir_home_link.dart'
     as _foxir_home_link;
+import 'package:foxir_web/components/common/language_menu.dart'
+    as _language_menu;
 import 'package:foxir_web/components/foxir/foxir_apps.dart' as _foxir_apps;
 import 'package:foxir_web/components/foxir/foxir_flight.dart' as _foxir_flight;
 import 'package:foxir_web/components/foxir/foxir_footer.dart' as _foxir_footer;
@@ -69,12 +69,12 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._footer.Footer.styles,
     ..._header.Header.styles,
     ..._hero.Hero.styles,
-    ..._language_menu.LanguageMenu.styles,
     ..._language_offer.LanguageOffer.styles,
     ..._letters.Letters.styles,
     ..._masterpiece.Masterpiece.styles,
     ..._week_emblem.WeekEmblem.styles,
     ..._foxir_home_link.FoxirHomeLink.styles,
+    ..._language_menu.LanguageMenu.styles,
     ..._foxir_apps.FoxirApps.styles,
     ..._foxir_flight.FoxirFlight.styles,
     ..._foxir_footer.FoxirFooter.styles,

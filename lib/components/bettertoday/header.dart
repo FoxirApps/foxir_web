@@ -4,7 +4,7 @@ import 'package:jaspr/jaspr.dart';
 import '../../constants/theme.dart';
 import '../../l10n/better_today/better_today_languages.dart';
 import '../common/foxir_home_link.dart';
-import 'language_menu.dart';
+import '../common/language_menu.dart';
 
 /// Header of the landing page and the app's legal pages: way back to Foxir Apps,
 /// logo | links.
@@ -23,7 +23,7 @@ class Header extends StatelessComponent {
     return header([
       div(classes: 'wrap header-inner', [
         div(classes: 'header-brands', [
-          const FoxirHomeLink(),
+          FoxirHomeLink(href: copy.foxirPath),
           const span(classes: 'brand-divider', attributes: {'aria-hidden': 'true'}, [.text('/')]),
           a(
             classes: 'brand',
@@ -41,7 +41,14 @@ class Header extends StatelessComponent {
           attributes: const {'aria-label': 'Better Today?'},
           [
             a(classes: 'header-features', href: '${copy.path}#features', [.text(copy.navFeatures)]),
-            if (showLanguages) LanguageMenu(copy: copy),
+            if (showLanguages)
+              LanguageMenu(
+                current: copy.locale,
+                languages: [
+                  for (final language in betterTodayLanguages)
+                    (locale: language.locale, name: language.languageName, path: language.path),
+                ],
+              ),
             a(classes: 'header-cta', href: '${copy.path}#download', [.text(copy.navGetApp)]),
           ],
         ),
@@ -59,6 +66,12 @@ class Header extends StatelessComponent {
       raw: {
         '-webkit-backdrop-filter': 'blur(18px)',
         'backdrop-filter': 'blur(18px)',
+        '--menu-accent': betterAccent.value,
+        '--menu-line': betterHairline.value,
+        '--menu-ground': '#1f1f25',
+        '--menu-button-radius': '999px',
+        '--menu-radius': '18px',
+        '--menu-item-radius': '10px',
       },
     ),
     css('.bettertoday :is(#features, #download)').styles(raw: {'scroll-margin-top': '72px'}),

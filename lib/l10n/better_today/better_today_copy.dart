@@ -97,4 +97,7 @@ final class BetterTodayCopy {
   final String termsOfService;
 
   String get path => slug.isEmpty ? '/bettertoday' : '/bettertoday/$slug';
+
+  /// The Foxir Apps home page in the same language.
+  String get foxirPath => '/$slug';
 }

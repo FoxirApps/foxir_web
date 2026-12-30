@@ -1,7 +1,8 @@
 import 'package:jaspr/dom.dart';
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/server.dart';
 
 import '../../constants/theme.dart';
+import '../../l10n/foxir/foxir_copy.dart';
 import 'foxir_flight.dart';
 import 'foxir_footer.dart';
 import 'foxir_header.dart';
@@ -14,24 +15,23 @@ import 'metadata.dart';
 /// Styles are scoped under the `.foxir` wrapper class.
 class FoxirScreen extends StatelessComponent {
   const FoxirScreen({
-    required this.metadata,
+    required this.copy,
     required this.children,
-    this.header = const FoxirHeader(),
-    this.classes,
+    this.isContactPage = false,
     super.key,
   });
 
-  final FoxirMetadata metadata;
-  final FoxirHeader header;
-  final String? classes;
+  final FoxirCopy copy;
+  final bool isContactPage;
   final List<Component> children;
 
   @override
   Component build(BuildContext context) {
-    return div(classes: 'foxir foxir-screen${classes == null ? '' : ' $classes'}', [
-      metadata,
+    return div(classes: 'foxir foxir-screen${isContactPage ? ' contact-page' : ''}', [
+      Document.html(attributes: {'lang': copy.locale}),
+      FoxirMetadata(copy: copy, isContactPage: isContactPage),
       const FoxirShader(id: 'foxir-screen-shader', classes: 'screen-shader'),
-      header,
+      FoxirHeader(copy: copy, isContactPage: isContactPage),
       main_(classes: 'foxir-gutter', children),
       const FoxirFooter(),
       const FoxirFlight(),
@@ -69,6 +69,13 @@ class FoxirScreen extends StatelessComponent {
       height: 100.percent,
       opacity: 0.92,
       pointerEvents: .none,
+    ),
+    // Accents, as in İ and Ś, and the taller Asian letters need room between the
+    // lines. A smaller size keeps the headline as high as the English one.
+    css('.foxir:not(:lang(en)) .hero').styles(raw: {'--cap': '108px', 'line-height': '1'}),
+    css('.foxir:is(:lang(ja), :lang(ko)) :is(.hero, .field-name, .contact-button)').styles(
+      letterSpacing: Unit.zero,
+      raw: {'word-break': 'keep-all'},
     ),
   ];
 }

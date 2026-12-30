@@ -2,48 +2,56 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../../constants/theme.dart';
+import '../../l10n/foxir/foxir_copy.dart';
 import 'foxir_arrow.dart';
 
-/// The two sentences about an app stand on a line each.
-typedef _AppEntry = ({String name, String first, String second, String url, String icon});
-
-const List<_AppEntry> _apps = [
-  (
-    name: 'Paximus',
-    first: '“Did I lock it?”',
-    second: 'Save the moment. Keep moving.',
-    url: '/paximus',
-    icon: paximusIconSrc,
-  ),
-  (
-    name: 'Better Today?',
-    first: 'One question a day.',
-    second: 'A masterpiece in a year.',
-    url: '/bettertoday',
-    icon: '/images/optimized/bettertoday-icon-320.webp',
-  ),
-];
-
-/// Foxir's apps as one large row each. A new app is one more entry above; the
-/// flying fox finds its row by `.app-icon`.
+/// Foxir's apps as one large row each: name, and two sentences on a line each.
+/// The flying fox finds a new row by its `.app-icon`.
 class FoxirApps extends StatelessComponent {
-  const FoxirApps({super.key});
+  const FoxirApps({required this.copy, super.key});
+
+  final FoxirCopy copy;
 
   @override
   Component build(BuildContext context) {
+    final betterToday = copy.betterToday;
+
     return section(
       classes: 'apps',
-      attributes: const {'aria-label': 'Apps'},
+      attributes: {'aria-label': copy.navApps},
       [
-        for (final app in _apps)
-          a(classes: 'app-row', href: app.url, [
-            img(classes: 'app-icon', src: app.icon, alt: '', width: 96, height: 96),
-            h2([.text(app.name)]),
-            p([.text('${app.first} '), const br(), .text(app.second)]),
-            span(classes: 'app-arrow', const [FoxirArrow()]),
-          ]),
+        _row(
+          name: 'Paximus',
+          first: copy.paximusFirst,
+          second: copy.paximusSecond,
+          url: '/paximus',
+          icon: paximusIconSrc,
+        ),
+        _row(
+          name: 'Better Today?',
+          first: betterToday.heroTitle,
+          second: betterToday.heroAccent,
+          url: betterToday.path,
+          icon: '/images/optimized/bettertoday-icon-320.webp',
+        ),
       ],
     );
+  }
+
+  Component _row({
+    required String name,
+    required String first,
+    required String second,
+    required String url,
+    required String icon,
+  }) {
+    return a(classes: 'app-row', href: url, [
+      img(classes: 'app-icon', src: icon, alt: '', width: 96, height: 96),
+      // The names are English: a Turkish page would capitalize them with İ.
+      h2(attributes: const {'lang': 'en'}, [.text(name)]),
+      p([.text('$first '), const br(), .text(second)]),
+      span(classes: 'app-arrow', const [FoxirArrow()]),
+    ]);
   }
 
   static const _rule = BorderSide(style: .solid, color: foxirRule, width: Unit.pixels(2));
