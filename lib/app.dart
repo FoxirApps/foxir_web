@@ -1,16 +1,15 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
+import 'components/foxir/metadata.dart';
 import 'components/paximus/metadata.dart';
 import 'l10n/better_today/better_today_languages.dart';
-import 'pages/apps.dart';
 import 'pages/bettertoday.dart';
 import 'pages/contact.dart';
 import 'pages/home.dart';
 import 'pages/legal/legal_pages.dart';
 import 'pages/not_found.dart';
 import 'pages/paximus.dart';
-import 'pages/studio.dart';
 
 /// The root component: the Foxir Apps umbrella site with one route per app.
 class App extends StatelessComponent {
@@ -22,23 +21,13 @@ class App extends StatelessComponent {
       routes: [
         Route(
           path: '/',
-          title: 'Foxir Apps — Home to the Apps We Craft',
+          title: foxirHomeTitle,
           builder: (context, state) => const HomePage(),
         ),
         Route(
           path: '/contact',
-          title: 'Contact — Foxir Apps',
+          title: foxirContactTitle,
           builder: (context, state) => const ContactPage(),
-        ),
-        Route(
-          path: '/apps',
-          title: 'App Archive — Foxir Apps',
-          builder: (context, state) => const AppsPage(),
-        ),
-        Route(
-          path: '/studio',
-          title: 'Studio — Foxir Apps',
-          builder: (context, state) => const StudioPage(),
         ),
         Route(
           path: '/paximus',
@@ -70,6 +59,13 @@ class App extends StatelessComponent {
           path: '/bettertoday/terms-of-service',
           title: 'Terms of Service — Better Today',
           builder: (context, state) => const BetterTodayTermsPage(),
+        ),
+        // The Vercel build moves this page to `404.html`, which is what visitors
+        // of an unknown address get.
+        Route(
+          path: '/404',
+          title: notFoundTitle,
+          builder: (context, state) => const NotFoundPage(),
         ),
       ],
       errorBuilder: (context, state) => const NotFoundPage(),

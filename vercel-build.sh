@@ -11,3 +11,7 @@ export PATH="$PWD/dart-sdk/bin:$HOME/.pub-cache/bin:$PATH"
 dart pub get
 dart pub global activate jaspr_cli
 jaspr build
+
+# Vercel answers unknown addresses with a 404.html at the root.
+mv build/jaspr/404/index.html build/jaspr/404.html
+rmdir build/jaspr/404

@@ -2,583 +2,377 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../components/foxir/foxir_arrow.dart';
-import '../components/foxir/foxir_footer.dart';
 import '../components/foxir/foxir_header.dart';
-import '../components/foxir/foxir_shader.dart';
+import '../components/foxir/foxir_hero.dart';
+import '../components/foxir/foxir_screen.dart';
+import '../components/foxir/metadata.dart';
 import '../constants/theme.dart';
 
-/// Contact page with Web3Forms-backed Name / Email / Message form.
+/// Contact page, served at `/contact`: an email address and a message, sent
+/// through Web3Forms.
+///
+/// Without JavaScript the form posts itself and the browser checks the fields.
 class ContactPage extends StatelessComponent {
   const ContactPage({super.key});
 
   @override
   Component build(BuildContext context) {
-    return div(classes: 'foxir', [
-      const FoxirHeader(activeItem: FoxirNavItem.contact),
-      section(id: 'top', classes: 'contact', [
-        const FoxirShader(
-          id: 'foxir-contact-shader',
-          classes: 'contact-shader',
-          variant: FoxirShaderVariant.ember,
-        ),
-        div(classes: 'contact-inner', [
-          div(classes: 'contact-intro', [
-            h1([
-              span([.text('Have an idea?')]),
-              span(classes: 'contact-title-accent', [
-                .text("Let's make it real."),
-              ]),
-            ]),
-            p(classes: 'contact-soft', [
-              .text(
-                'Share what you are thinking about. A product, an interface, '
-                'or simply the beginning of an idea.',
-              ),
-            ]),
-            div(classes: 'contact-direct', [
-              span([.text('Prefer email?')]),
-              a(href: 'mailto:$foxirEmail', [
-                .text(foxirEmail),
-                const FoxirArrow(),
-              ]),
-            ]),
-          ]),
-          div(classes: 'contact-form-column', [
-            div(classes: 'contact-form-heading', [
-              h2([.text('Tell us about it.')]),
-              p([
-                .text(
-                  'Three fields are enough. We will take it from there.',
+    return FoxirScreen(
+      metadata: const FoxirMetadata.contact(),
+      header: const FoxirHeader(isContactPage: true),
+      classes: 'contact-page',
+      children: [
+        const FoxirHero(accent: 'Say hello.', rest: 'We’re all ears.'),
+        section(
+          classes: 'contact',
+          attributes: const {'aria-label': 'Contact form'},
+          [
+            form(
+              id: 'contact-form',
+              action: foxirWeb3FormsEndpoint,
+              method: .post,
+              [
+                const input(type: .hidden, name: 'access_key', value: foxirWeb3FormsAccessKey),
+                const input(type: .hidden, name: 'subject', value: 'New message from Foxir Apps contact'),
+                // Only bots fill this in.
+                const input(
+                  type: .checkbox,
+                  name: 'botcheck',
+                  attributes: {'style': 'display:none', 'tabindex': '-1', 'autocomplete': 'off'},
                 ),
-              ]),
-            ]),
-            p(id: 'contact-status', classes: 'contact-status', []),
-            div(id: 'contact-panel', classes: 'contact-panel', [
-              form(
-                id: 'contact-form',
-                classes: 'contact-form',
-                action: foxirWeb3FormsEndpoint,
-                method: .post,
-                [
-                  input(
-                    type: .hidden,
-                    name: 'access_key',
-                    value: foxirWeb3FormsAccessKey,
-                  ),
-                  input(
-                    type: .hidden,
-                    name: 'subject',
-                    value: 'New message from Foxir Apps contact',
-                  ),
-                  input(
-                    type: .checkbox,
-                    name: 'botcheck',
-                    attributes: const {
-                      'style': 'display:none',
-                      'tabindex': '-1',
-                      'autocomplete': 'off',
+                _field(
+                  id: 'contact-email',
+                  name: 'Email',
+                  control: const input(
+                    type: .email,
+                    id: 'contact-email',
+                    name: 'email',
+                    attributes: {
+                      'placeholder': 'you@example.com',
+                      'autocomplete': 'email',
+                      'required': '',
+                      'aria-labelledby': 'contact-email-name',
+                      'aria-describedby': 'contact-email-error',
                     },
                   ),
-                  div(classes: 'contact-field', [
-                    label(htmlFor: 'contact-name', [.text('Name')]),
-                    input(
-                      type: .text,
-                      name: 'name',
-                      id: 'contact-name',
-                      attributes: const {
-                        'placeholder': 'Jane Smith',
-                        'required': '',
-                        'autocomplete': 'name',
-                      },
-                    ),
-                  ]),
-                  div(classes: 'contact-field', [
-                    label(htmlFor: 'contact-email', [.text('Email')]),
-                    input(
-                      type: .email,
-                      name: 'email',
-                      id: 'contact-email',
-                      attributes: const {
-                        'placeholder': 'hello@example.com',
-                        'required': '',
-                        'autocomplete': 'email',
-                      },
-                    ),
-                  ]),
-                  div(classes: 'contact-field', [
-                    label(htmlFor: 'contact-message', [.text('Message')]),
-                    textarea(
-                      name: 'message',
-                      id: 'contact-message',
-                      rows: 5,
-                      required: true,
-                      placeholder: 'Tell us about the idea...',
-                      [],
-                    ),
+                ),
+                _field(
+                  id: 'contact-message',
+                  name: 'Message',
+                  control: const textarea(
+                    id: 'contact-message',
+                    name: 'message',
+                    rows: 1,
+                    required: true,
+                    placeholder: 'An idea, a bug, or just hi.',
+                    attributes: {
+                      'maxlength': '5000',
+                      'aria-labelledby': 'contact-message-name',
+                      'aria-describedby': 'contact-message-error',
+                    },
+                    [],
+                  ),
+                ),
+                const div(classes: 'contact-end', [
+                  p([
+                    .text('Or write to '),
+                    a(classes: 'contact-mail', href: 'mailto:$foxirEmail', [.text(foxirEmail)]),
                   ]),
                   button(
                     type: .submit,
-                    id: 'contact-submit',
-                    classes: 'contact-submit',
+                    id: 'contact-send',
+                    classes: 'contact-button',
                     [
-                      span([.text('Send message')]),
-                      const FoxirArrow(classes: 'contact-submit-arrow'),
+                      span([.text('Send')]),
+                      FoxirArrow(),
                     ],
                   ),
-                ],
-              ),
-              div(
-                id: 'contact-success',
-                classes: 'contact-success',
-                attributes: const {'aria-hidden': 'true'},
-                [
-                  div(classes: 'contact-success-card', [
-                    span(classes: 'contact-success-eyebrow', [.text('Sent')]),
-                    h2([.text('Thanks — we got your message.')]),
-                    p([
-                      .text(
-                        'We\u2019ll read it soon and get back to you.',
-                      ),
-                    ]),
-                    a(classes: 'contact-success-home', href: '/', [
-                      .text('Back to home'),
-                    ]),
-                  ]),
-                ],
-              ),
-            ]),
-          ]),
-        ]),
-      ]),
-      const FoxirFooter(),
-      script(content: _submitScript),
+                ]),
+                const p(
+                  id: 'contact-failure',
+                  classes: 'contact-error',
+                  attributes: {'role': 'alert'},
+                  [],
+                ),
+              ],
+            ),
+            const div(
+              id: 'contact-sent',
+              attributes: {'hidden': '', 'tabindex': '-1'},
+              [
+                p(classes: 'contact-reply', [
+                  .text('We’ll write back to '),
+                  strong(id: 'contact-address', []),
+                ]),
+                div(classes: 'contact-end', [
+                  a(classes: 'contact-button', href: '/', [.text('Back to the apps')]),
+                ]),
+              ],
+            ),
+          ],
+        ),
+        const script(content: _formScript),
+      ],
+    );
+  }
+
+  /// A row like those of the home page. The whole row belongs to the label, so
+  /// a click anywhere on it reaches the field.
+  Component _field({required String id, required String name, required Component control}) {
+    return label(classes: 'field', htmlFor: id, [
+      span(id: '$id-name', classes: 'field-name', [.text(name)]),
+      control,
+      span(id: '$id-error', classes: 'contact-error', []),
     ]);
   }
 
-  static const _submitScript = '''
+  static const _formScript = r'''
 (function () {
-  var form = document.getElementById('contact-form');
-  var status = document.getElementById('contact-status');
-  var submit = document.getElementById('contact-submit');
-  var panel = document.getElementById('contact-panel');
-  var success = document.getElementById('contact-success');
-  if (!form || !status || !submit || !panel || !success) return;
+  const form = document.getElementById('contact-form');
+  const sent = document.getElementById('contact-sent');
+  const send = document.getElementById('contact-send');
+  const failure = document.getElementById('contact-failure');
+  const email = form.elements.email;
+  const message = form.elements.message;
 
-  form.addEventListener('submit', function (event) {
+  // The fields explain themselves in the page's own words.
+  form.noValidate = true;
+
+  function explain(field, text) {
+    document.getElementById(field.id + '-error').textContent = text;
+    if (text) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+
+  function busy(isBusy) {
+    send.disabled = isBusy;
+    send.firstElementChild.textContent = isBusy ? 'Sending' : 'Send';
+  }
+
+  function grow() {
+    message.style.height = 'auto';
+    message.style.height = message.scrollHeight + 'px';
+  }
+
+  function showSent(address) {
+    const headline = document.querySelector('.hero');
+    headline.querySelector('.hero-accent').textContent = 'Got it.';
+    headline.querySelector('.hero-rest').textContent = 'Talk soon.';
+    document.getElementById('contact-address').textContent = address;
+    form.reset();
+    form.hidden = true;
+    sent.hidden = false;
+    sent.focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+    // Once the new headline is in place, the fox takes a lap around it.
+    setTimeout(() => dispatchEvent(new Event('foxir:fly')), 250);
+  }
+
+  email.addEventListener('input', () => explain(email, ''));
+  message.addEventListener('input', () => {
+    explain(message, '');
+    grow();
+  });
+  addEventListener('resize', grow);
+
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    status.textContent = 'Sending...';
-    status.className = 'contact-status is-pending';
-    submit.disabled = true;
+    if (send.disabled) return;
 
+    const address = email.value.trim();
+    const isAddress = /^\S+@\S+\.\S+$/.test(address);
+    const hasMessage = message.value.trim() !== '';
+    failure.textContent = '';
+    explain(email, isAddress ? '' : address ? 'That email doesn’t look right.' : 'Add your email so we can reply.');
+    explain(message, hasMessage ? '' : 'Write a line or two.');
+    if (!isAddress || !hasMessage) {
+      (isAddress ? message : email).focus();
+      return;
+    }
+
+    busy(true);
     fetch(form.action, {
       method: 'POST',
       body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
+      headers: { Accept: 'application/json' },
+      // Lets the message arrive even if the visitor leaves the page right away.
+      keepalive: true,
+      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
     })
-      .then(function (response) { return response.json(); })
-      .then(function (data) {
-        if (data.success) {
-          status.textContent = '';
-          status.className = 'contact-status';
-          form.reset();
-          panel.classList.add('is-sent');
-          success.setAttribute('aria-hidden', 'false');
-          success.querySelector('.contact-success-home').focus();
-        } else {
-          status.textContent = data.message || 'Something went wrong. Please try again.';
-          status.className = 'contact-status is-error';
-        }
+      .then((response) => response.json())
+      .then((result) => {
+        if (!result.success) throw new Error(result.message);
+        showSent(address);
       })
-      .catch(function () {
-        status.textContent = 'Something went wrong. Please try again.';
-        status.className = 'contact-status is-error';
+      .catch(() => {
+        failure.textContent = 'That didn’t go through. Please try again, or write to us by email.';
       })
-      .finally(function () {
-        submit.disabled = false;
-      });
+      .finally(() => busy(false));
+  });
+
+  // Browsers can put text back into the fields, and bring back a page that was
+  // left while it was sending.
+  addEventListener('pageshow', () => {
+    busy(false);
+    if (!form.hidden) grow();
   });
 })();
 ''';
 
+  static const _rule = BorderSide(style: .solid, color: foxirRule, width: Unit.pixels(2));
+
   @css
   static List<StyleRule> get styles => [
-    css('.foxir').styles(
-      minHeight: 100.vh,
-      color: foxirInk,
-      backgroundColor: foxirBg,
-      fontFamily: const .list([
-        FontFamily('Geist'),
-        FontFamilies.sansSerif,
-      ]),
+    // One size down from the home page, for the longer second line.
+    css('.foxir.contact-page .hero').styles(
+      raw: {'font-size': 'min(11.6vw, clamp(62px, 8.2vw, 118px))'},
     ),
     css('.foxir .contact', [
       css('&').styles(
-        position: const Position.relative(),
-        minHeight: 760.px,
-        overflow: .hidden,
-        backgroundColor: foxirBg,
+        border: const Border.only(top: _rule),
+        fontSize: 17.px,
       ),
-      css('.contact-shader').styles(
-        position: .absolute(
-          left: .zero,
-          top: .zero,
-          right: .zero,
-          bottom: .zero,
-        ),
-        zIndex: const ZIndex(0),
-        display: .block,
-        width: 100.percent,
-        height: 100.percent,
-        opacity: 0.86,
-        raw: {
-          'pointer-events': 'none',
-          'transform': 'translateZ(0)',
-        },
-      ),
-      css('&::before').styles(
-        position: .absolute(
-          left: .zero,
-          top: .zero,
-          right: .zero,
-          bottom: .zero,
-        ),
-        zIndex: const ZIndex(1),
-        raw: {
-          'content': '""',
-          'pointer-events': 'none',
-          'background-image':
-              'linear-gradient(180deg, rgba(14,14,14,.22), rgba(14,14,14,.60)), '
-              'linear-gradient(90deg, rgba(14,14,14,.18), rgba(14,14,14,.52))',
-        },
-      ),
-      css('.contact-inner').styles(
-        position: const Position.relative(),
-        zIndex: const ZIndex(2),
-        display: .flex,
-        width: 100.percent,
-        minHeight: 760.px,
-        padding: .symmetric(horizontal: 24.px, vertical: 64.px),
-        flexDirection: .column,
-        justifyContent: .center,
-        gap: .all(64.px),
-      ),
-      css('.contact-intro').styles(
-        display: .flex,
-        flexDirection: .column,
-        alignItems: .start,
-      ),
-      css('h1').styles(
-        display: .flex,
-        flexDirection: .column,
-        color: foxirInk,
-        fontFamily: const .list([
-          FontFamily('Hanken Grotesk'),
-          FontFamilies.sansSerif,
-        ]),
-        fontWeight: .w900,
-        letterSpacing: (-0.05).em,
-        lineHeight: 0.92.em,
-        textTransform: .upperCase,
-        raw: {'font-size': 'clamp(3.25rem, 8vw, 7rem)'},
-      ),
-      css('.contact-title-accent').styles(color: foxirAccent),
-      css('.contact-soft').styles(
-        maxWidth: 570.px,
-        margin: .only(top: 32.px),
-        color: foxirMuted,
-        fontSize: 1.0625.rem,
-        fontWeight: .w300,
-        lineHeight: 1.65.em,
-      ),
-      css('.contact-direct').styles(
-        display: .flex,
-        margin: .only(top: 48.px),
-        flexDirection: .column,
-        alignItems: .start,
-        gap: .all(10.px),
-      ),
-      css('.contact-direct > span').styles(
-        color: const Color('#8d817e'),
-        fontSize: 0.6875.rem,
-        fontWeight: .w600,
-        letterSpacing: 0.1.em,
-        textTransform: .upperCase,
-      ),
-      css('.contact-direct a', [
+      css('.field', [
         css('&').styles(
-          display: .flex,
-          alignItems: .center,
-          gap: .all(12.px),
-          color: foxirInk,
-          fontFamily: const .list([
-            FontFamily('Hanken Grotesk'),
-            FontFamilies.sansSerif,
-          ]),
-          fontSize: 1.125.rem,
-          fontWeight: .w600,
+          display: .grid,
+          border: const Border.only(bottom: _rule),
+          cursor: .text,
+          alignItems: .start,
           raw: {
-            'overflow-wrap': 'anywhere',
-            'transition': 'color 160ms ease',
+            'grid-template-columns': 'minmax(0, 5fr) minmax(0, 7fr)',
+            'gap': '4px 32px',
+            // 34px on a tall screen, less on a short laptop.
+            'padding-block': 'clamp(16px, 16svh - 110px, 34px)',
+            'transition': 'border-color 160ms ease',
           },
         ),
-        css('&:hover, &:focus-visible').styles(color: foxirAccent),
+        css('&:focus-within').styles(raw: {'border-color': foxirAccent.value}),
+        css('&:hover .field-name, &:focus-within .field-name').styles(color: foxirAccent),
+        css('.contact-error').styles(raw: {'grid-column': '2'}),
       ]),
-      css('.contact-form-column').styles(
-        display: .flex,
-        width: 100.percent,
-        maxWidth: 620.px,
-        flexDirection: .column,
-      ),
-      css('.contact-form-heading').styles(
-        display: .flex,
-        margin: .only(bottom: 24.px),
-        flexDirection: .column,
-        alignItems: .start,
-        gap: .all(8.px),
-      ),
-      css('.contact-form-heading h2').styles(
-        color: foxirInk,
-        fontFamily: const .list([
-          FontFamily('Hanken Grotesk'),
-          FontFamilies.sansSerif,
-        ]),
-        fontSize: 2.rem,
+      css('.field-name').styles(
+        fontFamily: foxirDisplayFont,
         fontWeight: .w800,
-        letterSpacing: (-0.03).em,
-        lineHeight: 1.1.em,
+        letterSpacing: (-0.04).em,
+        lineHeight: 1.em,
+        textTransform: .upperCase,
+        raw: {'font-size': 'clamp(40px, 5.2vw, 76px)', 'transition': 'color 160ms ease'},
       ),
-      css('.contact-form-heading p').styles(
-        color: foxirMuted,
-        fontSize: 0.9375.rem,
-        fontWeight: .w300,
-        lineHeight: 1.5.em,
-      ),
-      css('.contact-status', [
+      css('.field :is(input, textarea)', [
         css('&').styles(
-          display: .none,
-          margin: .only(bottom: 16.px),
-          color: foxirMuted,
-          fontSize: 0.75.rem,
-          fontWeight: .w600,
-          letterSpacing: 0.08.em,
-          textTransform: .upperCase,
-        ),
-        css('&.is-pending, &.is-error').styles(display: .block),
-        css('&.is-error').styles(color: const Color('#ff9680')),
-      ]),
-      css('.contact-panel', [
-        css('&').styles(
-          position: const Position.relative(),
-          padding: .all(24.px),
-          border: const Border.all(
-            style: .solid,
-            color: Color('#ffffff14'),
-            width: Unit.pixels(1),
-          ),
-          backgroundColor: const Color('#101010d9'),
-          shadow: const BoxShadow(
-            offsetX: Unit.zero,
-            offsetY: Unit.pixels(24),
-            blur: Unit.pixels(70),
-            color: Color('#00000055'),
-          ),
-          raw: {
-            'border-radius': '24px',
-            'backdrop-filter': 'blur(22px)',
-            '-webkit-backdrop-filter': 'blur(22px)',
-          },
-        ),
-        css('&.is-sent .contact-form').styles(
-          raw: {
-            'filter': 'blur(6px)',
-            'pointer-events': 'none',
-            'user-select': 'none',
-            'opacity': '0.22',
-          },
-        ),
-        css('&.is-sent .contact-success').styles(
-          display: .flex,
-          raw: {'opacity': '1'},
-        ),
-      ]),
-      css('.contact-form').styles(
-        display: .flex,
-        flexDirection: .column,
-        gap: .all(20.px),
-        raw: {'transition': 'filter 240ms ease, opacity 240ms ease'},
-      ),
-      css('.contact-field', [
-        css('&').styles(
-          display: .flex,
+          display: .block,
           width: 100.percent,
-          flexDirection: .column,
-          gap: .all(9.px),
-        ),
-        css('label').styles(
-          color: const Color('#b2a7a4'),
-          fontSize: 0.75.rem,
-          fontWeight: .w500,
-          letterSpacing: 0.03.em,
-        ),
-        css('input, textarea').styles(
-          width: 100.percent,
-          padding: .symmetric(horizontal: 16.px, vertical: 15.px),
-          border: const Border.all(
-            style: .solid,
-            color: Color('#ffffff17'),
-            width: Unit.pixels(1),
-          ),
+          minHeight: 44.px,
+          border: .none,
+          outline: const Outline(style: .none),
+          overflow: .hidden,
           color: foxirInk,
-          fontFamily: FontFamily.inherit,
-          fontSize: 1.rem,
-          fontWeight: .w400,
-          backgroundColor: const Color('#ffffff08'),
+          backgroundColor: Colors.transparent,
           raw: {
-            'border-radius': '12px',
-            'outline': 'none',
-            'transition': 'border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease',
+            'padding-top': 'clamp(6px, 1.2vw, 18px)',
+            'font': 'inherit',
+            'font-size': 'clamp(20px, 1.75vw, 25px)',
+            'line-height': '1.4',
+            'caret-color': foxirAccent.value,
+            'resize': 'none',
           },
         ),
-        css('textarea').styles(
-          minHeight: 160.px,
-          raw: {'resize': 'vertical'},
-        ),
-        css('input:focus, textarea:focus').styles(
-          border: const Border.all(
-            style: .solid,
-            color: Color('#ff5722aa'),
-            width: Unit.pixels(1),
-          ),
-          backgroundColor: const Color('#ffffff0d'),
-          raw: {'box-shadow': '0 0 0 3px rgba(255,87,34,.10)'},
-        ),
-        css('input::placeholder, textarea::placeholder').styles(
-          color: const Color('#746b69'),
+        css('&::placeholder').styles(opacity: 1, color: foxirFaint),
+        // Keeps the dark ground when the browser fills the field in.
+        css('&:-webkit-autofill').styles(
+          raw: {'-webkit-text-fill-color': foxirInk.value, 'transition': 'background-color 99999s'},
         ),
       ]),
-      css('.contact-submit', [
+      css('.contact-error', [
+        css('&').styles(color: foxirError, fontSize: 1.rem, lineHeight: 1.4.em),
+        css('&:empty').styles(display: .none),
+      ]),
+      css('#contact-failure').styles(padding: .only(top: 16.px)),
+      css('.contact-end').styles(
+        display: .flex,
+        padding: .only(top: 28.px),
+        flexWrap: .wrap,
+        justifyContent: .spaceBetween,
+        alignItems: .center,
+        gap: Gap(column: 32.px, row: 16.px),
+        color: foxirMuted,
+      ),
+      css('.contact-mail', [
+        css('&').styles(
+          color: foxirInk,
+          textDecoration: const TextDecoration(line: .underline),
+          raw: {'text-decoration-thickness': '1px', 'text-underline-offset': '5px'},
+        ),
+        css('&:hover').styles(color: foxirAccent),
+      ]),
+      css('.contact-button', [
         css('&').styles(
           display: .flex,
-          width: 100.percent,
           minHeight: 60.px,
-          margin: .only(top: 4.px),
-          padding: .symmetric(horizontal: 22.px),
-          justifyContent: .spaceBetween,
-          alignItems: .center,
-          color: Colors.white,
+          padding: .symmetric(horizontal: 30.px),
+          border: .none,
           cursor: .pointer,
-          fontFamily: FontFamily.inherit,
-          fontSize: 0.75.rem,
-          fontWeight: .w600,
-          letterSpacing: 0.1.em,
+          justifyContent: .center,
+          alignItems: .center,
+          gap: .all(14.px),
+          color: foxirBg,
+          fontFamily: foxirDisplayFont,
+          fontSize: 21.px,
+          fontWeight: .w800,
+          letterSpacing: (-0.01).em,
+          lineHeight: 1.em,
           textTransform: .upperCase,
           backgroundColor: foxirAccent,
-          raw: {
-            'border': '0',
-            'border-radius': '12px',
-            'transition': 'background-color 160ms ease, color 160ms ease, transform 160ms ease',
-          },
+          raw: {'transition': 'background-color 160ms ease'},
         ),
-        css('&:hover, &:focus-visible').styles(
-          color: foxirBg,
-          backgroundColor: foxirInk,
-          raw: {'transform': 'translateY(-1px)'},
+        css('&:hover, &:focus-visible, &:disabled').styles(backgroundColor: foxirInk),
+        css('&:focus-visible').styles(
+          raw: {'outline': '2px solid ${foxirAccent.value}', 'outline-offset': '4px'},
         ),
-        css('&:disabled').styles(
-          cursor: .notAllowed,
-          opacity: 0.55,
-        ),
+        css('&:disabled').styles(cursor: .progress),
       ]),
-      css('.contact-submit-arrow').styles(
-        width: 18.px,
-        height: 18.px,
-      ),
-      css('.contact-success').styles(
-        position: const Position.absolute(),
-        display: .none,
-        raw: {
-          'inset': '0',
-          'align-items': 'center',
-          'justify-content': 'center',
-          'padding': '24px',
-          'opacity': '0',
-          'transition': 'opacity 240ms ease',
-          'z-index': '2',
-        },
-      ),
-      css('.contact-success-card').styles(
-        display: .flex,
-        maxWidth: 420.px,
-        flexDirection: .column,
-        alignItems: .start,
-        gap: .all(16.px),
-      ),
-      css('.contact-success-eyebrow').styles(
-        color: foxirAccent,
-        fontSize: 0.75.rem,
-        fontWeight: .w700,
-        letterSpacing: 0.12.em,
-        textTransform: .upperCase,
-      ),
-      css('.contact-success-card h2').styles(
-        color: foxirInk,
-        fontFamily: const .list([
-          FontFamily('Hanken Grotesk'),
-          FontFamilies.sansSerif,
-        ]),
-        fontSize: 1.75.rem,
-        fontWeight: .w800,
-        letterSpacing: (-0.03).em,
-        lineHeight: 1.1.em,
-      ),
-      css('.contact-success-card p').styles(
-        color: foxirMuted,
-        fontSize: 0.9375.rem,
-        fontWeight: .w300,
-      ),
-      css('.contact-success-home', [
+      css('#contact-sent').styles(outline: const Outline(style: .none)),
+      css('.contact-reply', [
         css('&').styles(
-          margin: .only(top: 8.px),
-          padding: .symmetric(horizontal: 20.px, vertical: 13.px),
-          color: Colors.white,
-          fontSize: 0.6875.rem,
-          fontWeight: .w600,
-          letterSpacing: 0.1.em,
-          textTransform: .upperCase,
-          backgroundColor: foxirAccent,
-          raw: {'border-radius': '10px'},
+          padding: .symmetric(vertical: 34.px),
+          border: const Border.only(bottom: _rule),
+          color: foxirMuted,
+          lineHeight: 1.5.em,
+          raw: {'font-size': 'clamp(19px, 1.75vw, 25px)'},
         ),
-        css('&:hover, &:focus-visible').styles(
-          color: foxirBg,
-          backgroundColor: foxirInk,
+        css('strong').styles(
+          color: foxirInk,
+          fontWeight: .w400,
+          raw: {'overflow-wrap': 'anywhere'},
         ),
       ]),
     ]),
-    css.media(desktop, [
+    css.media(const MediaQuery.screen(maxWidth: Unit.pixels(700)), [
       css('.foxir .contact', [
-        css('.contact-inner').styles(
-          minHeight: 820.px,
-          padding: .symmetric(vertical: 88.px),
-          flexDirection: .row,
-          justifyContent: .spaceBetween,
-          alignItems: .center,
-          gap: .all(72.px),
-          raw: {
-            'padding-left': 'clamp(48px, 6vw, 112px)',
-            'padding-right': 'clamp(48px, 6vw, 112px)',
-          },
+        css('.field').styles(
+          raw: {'grid-template-columns': 'minmax(0, 1fr)', 'padding-block': '26px 22px'},
         ),
-        css('.contact-intro').styles(
-          width: 48.percent,
-          maxWidth: 760.px,
+        css('.field .contact-error').styles(raw: {'grid-column': '1'}),
+        css('.field-name').styles(fontSize: 32.px),
+        css('.field :is(input, textarea)').styles(
+          padding: .only(top: 8.px),
+          fontSize: 19.px,
         ),
-        css('.contact-soft').styles(
-          fontSize: 1.25.rem,
-          lineHeight: 1.6.em,
+        css('.contact-end').styles(
+          padding: .only(top: 24.px),
+          flexDirection: .columnReverse,
+          alignItems: .start,
+          gap: .all(10.px),
         ),
-        css('.contact-form-column').styles(width: 46.percent),
-        css('.contact-panel').styles(padding: .all(32.px)),
+        css('.contact-button').styles(width: 100.percent),
+        css('.contact-mail').styles(
+          display: .inlineBlock,
+          raw: {'padding-block': '10px'},
+        ),
       ]),
+    ]),
+    css.media(const MediaQuery.raw('(prefers-reduced-motion: reduce)'), [
+      css('.foxir .contact :is(.field, .field-name, .contact-button)').styles(raw: {'transition': 'none'}),
     ]),
   ];
 }

@@ -3,16 +3,15 @@ import 'dart:convert';
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
+import '../../constants/organization.dart';
 import '../../constants/theme.dart';
 import '../../l10n/better_today/better_today_languages.dart';
 
-const _siteUrl = 'https://foxirapps.co';
-const _ogImageUrl = '$_siteUrl/images/bettertoday-og-v2.png';
+const _ogImageUrl = '$siteUrl/images/bettertoday-og-v2.png';
 
-/// The app and its maker are one thing in every language, so each page points
-/// at the same two identifiers.
-const _publisherId = '$_siteUrl/#organization';
-const _appId = '$_siteUrl/bettertoday#app';
+/// The app is one thing in every language, so each page points at the same
+/// identifier.
+const _appId = '$siteUrl/bettertoday#app';
 
 /// Fonts for the scripts the headline typeface does not cover.
 const _scriptFonts = {
@@ -29,7 +28,7 @@ class BetterTodayMetadata extends StatelessComponent {
   /// Headlines carry invisible marks that steer where a line breaks.
   static String _plain(String text) => text.replaceAll('\u00A0', ' ').replaceAll(RegExp('[\u200B\u2060]'), '');
 
-  static String _urlOf(BetterTodayCopy language) => '$_siteUrl${language.path}';
+  static String _urlOf(BetterTodayCopy language) => '$siteUrl${language.path}';
 
   @override
   Component build(BuildContext context) {
@@ -79,14 +78,7 @@ class BetterTodayMetadata extends StatelessComponent {
   Map<String, Object> _structuredData(String url) => {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': _publisherId,
-        'name': 'Foxir Apps',
-        'url': _siteUrl,
-        'email': foxirEmail,
-        'sameAs': [foxirInstagramUrl, linkedinUrl, twitterUrl, youtubeUrl],
-      },
+      foxirOrganization,
       {
         '@type': 'WebPage',
         '@id': url,
@@ -101,7 +93,7 @@ class BetterTodayMetadata extends StatelessComponent {
           'height': 630,
         },
         'mainEntity': {'@id': _appId},
-        'publisher': {'@id': _publisherId},
+        'publisher': {'@id': foxirOrganizationId},
       },
       {
         '@type': 'MobileApplication',
@@ -115,9 +107,9 @@ class BetterTodayMetadata extends StatelessComponent {
         'operatingSystem': 'iOS, Android',
         'image': _ogImageUrl,
         'screenshot': [
-          '$_siteUrl/images/bettertoday-home.png',
-          '$_siteUrl/images/bettertoday-masterpiece.png',
-          '$_siteUrl/images/bettertoday-analytics.png',
+          '$siteUrl/images/bettertoday-home.png',
+          '$siteUrl/images/bettertoday-masterpiece.png',
+          '$siteUrl/images/bettertoday-analytics.png',
         ],
         'featureList': [
           _plain('${copy.emblemTitle}: ${copy.emblemText}'),
@@ -133,7 +125,7 @@ class BetterTodayMetadata extends StatelessComponent {
           betterTiktokUrl,
           betterInstagramUrl,
         ],
-        'publisher': {'@id': _publisherId},
+        'publisher': {'@id': foxirOrganizationId},
       },
       {
         '@type': 'FAQPage',

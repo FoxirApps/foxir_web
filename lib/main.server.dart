@@ -8,10 +8,22 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 import 'app.dart';
+import 'components/foxir/metadata.dart';
 import 'constants/theme.dart';
 
 // This file is generated automatically by Jaspr, do not remove or edit.
 import 'main.server.options.dart';
+
+/// Fonts of all pages. Linked rather than imported from the styles, so the
+/// browser fetches them right away.
+const _fontsUrl =
+    'https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700'
+    '&family=Space+Grotesk:wght@400;500;600;700'
+    '&family=Geist:wght@300;400;600;700'
+    '&family=Hanken+Grotesk:wght@600;800;900'
+    '&family=Gelasio'
+    '&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700'
+    '&family=Roboto+Slab:wght@600&display=swap';
 
 void main() {
   Jaspr.initializeApp(
@@ -20,23 +32,12 @@ void main() {
 
   runApp(
     Document(
-      title: 'Foxir Apps — Home to the Apps We Craft',
+      title: foxirHomeTitle,
       lang: 'en',
       meta: {
-        'description':
-            'Foxir Apps is home to the products we craft in-house—Paximus, Better Today, and more. Explore our apps, and if you have an idea, let\'s talk.',
         'theme-color': '#0e0e0e',
       },
       styles: [
-        css.import(
-          'https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700'
-          '&family=Space+Grotesk:wght@400;500;600;700'
-          '&family=Geist:wght@300;400;600;700'
-          '&family=Hanken+Grotesk:wght@600;800;900'
-          '&family=Gelasio'
-          '&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700'
-          '&family=Roboto+Slab:wght@600&display=swap',
-        ),
         css('*, *::before, *::after').styles(
           padding: .zero,
           margin: .zero,
@@ -70,7 +71,7 @@ void main() {
           href: 'https://fonts.gstatic.com',
           attributes: const {'crossorigin': ''},
         ),
-        link(id: 'site-favicon', rel: 'icon', type: 'image/png', href: foxirFaviconSrc),
+        link(rel: 'stylesheet', href: _fontsUrl),
         script(
           content:
               'window.va = window.va || function () { '

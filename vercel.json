@@ -4,6 +4,16 @@
       "source": "/.well-known/app-ads.txt",
       "destination": "/app-ads.txt",
       "permanent": true
+    },
+    {
+      "source": "/apps",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

@@ -1,6 +1,8 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../foxir/foxir_mark.dart';
+
 /// Compact breadcrumb link back to the Foxir Apps home page.
 final class FoxirHomeLink extends StatelessComponent {
   const FoxirHomeLink({super.key});
@@ -10,12 +12,11 @@ final class FoxirHomeLink extends StatelessComponent {
     return a(
       classes: 'foxir-home-link',
       href: '/',
-      attributes: const {
-        'aria-label': 'Back to Foxir Apps home',
-        'title': 'Back to Foxir Apps',
-      },
+      // The name alone, so it reads the same on the translated pages.
+      attributes: const {'aria-label': 'Foxir Apps'},
       [
         span(classes: 'foxir-home-arrow', [.text('\u2190')]),
+        const FoxirMark(size: 22),
         span(classes: 'foxir-home-label', [.text('Foxir Apps')]),
       ],
     );
@@ -32,22 +33,21 @@ final class FoxirHomeLink extends StatelessComponent {
     css('.foxir-home-link', [
       css('&').styles(
         display: .flex,
+        minHeight: 44.px,
         alignItems: .center,
         gap: .all(6.px),
         fontSize: 0.8125.rem,
         fontWeight: .w600,
         whiteSpace: .noWrap,
-        raw: {
-          'opacity': '0.62',
-          'transition': 'opacity 160ms ease, transform 160ms ease',
-        },
+        raw: {'transition': 'transform 160ms ease'},
       ),
-      css('&:hover').styles(
-        opacity: 1,
-        raw: {'transform': 'translateX(-2px)'},
+      css('span').styles(
+        opacity: 0.62,
+        raw: {'transition': 'opacity 160ms ease'},
       ),
+      css('&:hover').styles(raw: {'transform': 'translateX(-2px)'}),
+      css('&:hover span, &:focus-visible span').styles(opacity: 1),
       css('&:focus-visible').styles(
-        opacity: 1,
         raw: {
           'outline': '2px solid currentColor',
           'outline-offset': '4px',
@@ -59,14 +59,13 @@ final class FoxirHomeLink extends StatelessComponent {
       fontSize: 1.rem,
       lineHeight: 1.em,
     ),
+    // Keeps the two logos apart at every width.
     css('.brand-divider').styles(
-      opacity: 0.28,
+      opacity: 0.45,
       userSelect: .none,
     ),
-    css.media(MediaQuery.screen(maxWidth: Unit.pixels(767)), [
+    css.media(MediaQuery.screen(maxWidth: Unit.pixels(639)), [
       css('.foxir-home-label').styles(display: .none),
-      css('.brand-divider').styles(display: .none),
-      css('.header-brands').styles(gap: .all(8.px)),
     ]),
     css.media(MediaQuery.screen(maxWidth: Unit.pixels(479)), [
       css('.header-brands .brand span').styles(display: .none),

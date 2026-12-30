@@ -43,6 +43,21 @@ const foxirElevated = Color('#202020');
 /// Subtle border on dark surfaces.
 const foxirHairline = Color('#2a2a2a');
 
+/// Placeholders on dark surfaces.
+const foxirFaint = Color('#ab8980');
+
+/// Error text on dark surfaces.
+const foxirError = Color('#ff9680');
+
+/// Warm divider between the rows of the Foxir pages.
+const foxirRule = Color('#4a3a35');
+
+/// Headline typeface of the Foxir pages.
+const foxirDisplayFont = FontFamily.list([
+  FontFamily('Hanken Grotesk'),
+  FontFamilies.sansSerif,
+]);
+
 // Better Today (charcoal + gold) tokens — matched to the v2 app and its icon.
 
 /// Page ground: one quiet charcoal that deepens towards the bottom.
@@ -95,7 +110,7 @@ const appStoreBadgeSrc = '/vectors/app_store_badge.svg';
 const playStoreBadgeSrc = '/vectors/google_play_badge.svg';
 
 /// Site / app icons (also used as per-route favicons).
-const foxirFaviconSrc = '/favicon.png';
+const foxirFaviconSrc = '/favicon.svg';
 const paximusIconSrc = '/images/paximus-icon.png';
 const betterTodayIconSrc = '/images/optimized/bettertoday-icon-96.webp';
 

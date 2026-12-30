@@ -3,9 +3,11 @@ import 'package:jaspr/jaspr.dart';
 
 import '../../constants/theme.dart';
 import '../../l10n/better_today/better_today_languages.dart';
+import '../common/foxir_home_link.dart';
 import 'language_menu.dart';
 
-/// Header of the landing page and the app's legal pages: logo | links.
+/// Header of the landing page and the app's legal pages: way back to Foxir Apps,
+/// logo | links.
 ///
 /// Stays at the top while the page scrolls, so the download is always at hand.
 class Header extends StatelessComponent {
@@ -20,9 +22,19 @@ class Header extends StatelessComponent {
   Component build(BuildContext context) {
     return header([
       div(classes: 'wrap header-inner', [
-        a(classes: 'brand', href: '${copy.path}#top', [
-          img(src: betterTodayIconSrc, alt: '', width: 40, height: 40),
-          span([.text('Better Today?')]),
+        div(classes: 'header-brands', [
+          const FoxirHomeLink(),
+          const span(classes: 'brand-divider', attributes: {'aria-hidden': 'true'}, [.text('/')]),
+          a(
+            classes: 'brand',
+            href: '${copy.path}#top',
+            // Phones show the icon alone.
+            attributes: const {'aria-label': 'Better Today?'},
+            [
+              img(src: betterTodayIconSrc, alt: '', width: 40, height: 40),
+              span([.text('Better Today?')]),
+            ],
+          ),
         ]),
         nav(
           classes: 'header-links',

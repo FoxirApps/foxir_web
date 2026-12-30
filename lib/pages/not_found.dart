@@ -1,7 +1,11 @@
 import 'package:jaspr/dom.dart';
-import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/server.dart';
 
+import '../components/app_favicon.dart';
+import '../components/foxir/foxir_mark.dart';
 import '../constants/theme.dart';
+
+const notFoundTitle = 'Page Not Found | Foxir Apps';
 
 /// Soft fallback for unknown routes.
 class NotFoundPage extends StatelessComponent {
@@ -10,11 +14,14 @@ class NotFoundPage extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return div(classes: 'not-found', [
+      const AppFavicon(href: foxirFaviconSrc),
+      const Document.head(meta: {'robots': 'noindex'}),
       div(classes: 'container not-found-inner', [
+        const FoxirMark(size: 88),
         span(classes: 'not-found-code', [.text('404')]),
         h1([.text('Page not found')]),
         p([
-          .text('This route doesn\u2019t exist. Head back home to explore our apps.'),
+          .text('There is nothing at this address. Our apps are one click away.'),
         ]),
         a(classes: 'not-found-home', href: '/', [.text('Back to Foxir Apps')]),
       ]),

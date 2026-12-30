@@ -1,20 +1,17 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
-enum FoxirShaderVariant { liquid, ember, archive, studio }
-
-/// Reusable, dependency-free WebGL atmosphere for key Foxir surfaces.
+/// The slowly moving ground of the Foxir pages, drawn with WebGL and without
+/// dependencies.
 class FoxirShader extends StatelessComponent {
   const FoxirShader({
     required this.id,
     required this.classes,
-    this.variant = FoxirShaderVariant.liquid,
     super.key,
   });
 
   final String id;
   final String classes;
-  final FoxirShaderVariant variant;
 
   @override
   Component build(BuildContext context) {
@@ -23,15 +20,7 @@ class FoxirShader extends StatelessComponent {
         tag: 'canvas',
         id: id,
         classes: classes,
-        attributes: {
-          'aria-hidden': 'true',
-          'data-shader-variant': switch (variant) {
-            FoxirShaderVariant.liquid => 'liquid',
-            FoxirShaderVariant.ember => 'ember',
-            FoxirShaderVariant.archive => 'archive',
-            FoxirShaderVariant.studio => 'studio',
-          },
-        },
+        attributes: const {'aria-hidden': 'true'},
       ),
       const script(content: _shaderScript),
     ]);
@@ -68,7 +57,6 @@ varying vec2 v_texCoord;
 uniform float u_time;
 uniform vec2 u_resolution;
 uniform vec2 u_mouse;
-uniform float u_variant;
 
 const vec3 color_bg = vec3(0.047, 0.047, 0.047);
 const vec3 color_accent = vec3(1.0, 0.341, 0.133);
@@ -144,130 +132,11 @@ vec3 liquidShader(vec2 uv, vec2 mouse_norm, float t) {
   return mix(highlights, color_accent * 0.4, glass * 0.1);
 }
 
-vec3 emberShader(vec2 uv, vec2 mouse_norm, float t) {
-  vec2 p = uv - 0.5;
-  p.x *= u_resolution.x / max(u_resolution.y, 1.0);
-  p += (mouse_norm - 0.5) * 0.025;
-
-  float broadFlow = snoise(
-    p * 1.35 + vec2(t * 0.18, -t * 0.11)
-  );
-  float fineFlow = snoise(
-    p * 3.15 +
-    vec2(broadFlow * 1.4, -broadFlow * 0.8) -
-    vec2(t * 0.09, t * 0.05)
-  );
-  float ridge = pow(max(0.0, 1.0 - abs(fineFlow)), 9.0);
-  float halo = 1.0 - smoothstep(
-    0.12,
-    1.18,
-    length(p - vec2(0.34, 0.02))
-  );
-  float ember = ridge * halo * 0.16;
-  ember += pow(max(0.0, broadFlow * 0.5 + 0.5), 7.0) * halo * 0.08;
-
-  vec3 warmSurface = vec3(0.095, 0.064, 0.058);
-  vec3 base = mix(
-    color_bg,
-    warmSurface,
-    (broadFlow * 0.5 + 0.5) * 0.38
-  );
-  return base + color_accent * ember;
-}
-
-vec3 archiveShader(vec2 uv, vec2 mouse_norm, float t) {
-  vec2 p = uv - 0.5;
-  p.x *= u_resolution.x / max(u_resolution.y, 1.0);
-  p += (mouse_norm - 0.5) * 0.018;
-
-  float angle = -0.24;
-  mat2 rotation = mat2(
-    cos(angle),
-    -sin(angle),
-    sin(angle),
-    cos(angle)
-  );
-  p = rotation * p;
-
-  float warp = snoise(
-    p * 1.55 + vec2(-t * 0.12, t * 0.08)
-  );
-  float facets = snoise(
-    p * 4.4 +
-    vec2(warp * 1.8, -warp * 1.2) +
-    vec2(t * 0.06, -t * 0.04)
-  );
-  float edge = pow(max(0.0, 1.0 - abs(facets)), 13.0);
-  float beam = smoothstep(
-    0.8,
-    0.0,
-    abs(p.y + p.x * 0.22 + warp * 0.18)
-  );
-  float glow = edge * 0.13 + beam * max(0.0, warp) * 0.055;
-
-  vec3 coolSurface = vec3(0.055, 0.061, 0.072);
-  vec3 base = mix(
-    color_bg,
-    coolSurface,
-    (facets * 0.5 + 0.5) * 0.72
-  );
-  return base + color_accent * glow;
-}
-
-vec3 studioShader(vec2 uv, vec2 mouse_norm, float t) {
-  vec2 p = uv - 0.5;
-  p.x *= u_resolution.x / max(u_resolution.y, 1.0);
-  p += (mouse_norm - 0.5) * 0.014;
-
-  float broad = snoise(
-    p * vec2(0.72, 1.18) + vec2(-t * 0.08, t * 0.035)
-  );
-  float fold = snoise(
-    p * vec2(1.35, 2.15) +
-    vec2(broad * 0.95, -broad * 0.55) +
-    vec2(t * 0.045, -t * 0.03)
-  );
-
-  float path = p.y + p.x * 0.11 + broad * 0.28;
-  float ribbon = pow(
-    max(0.0, 1.0 - abs(sin(path * 7.2 + fold * 0.8))),
-    15.0
-  );
-  float echo = pow(
-    max(0.0, 1.0 - abs(sin((path + 0.34) * 5.1 - fold * 0.45))),
-    18.0
-  );
-  float focus = 1.0 - smoothstep(
-    0.24,
-    1.35,
-    length(p - vec2(0.26, -0.02))
-  );
-
-  vec3 graphite = vec3(0.060, 0.057, 0.061);
-  vec3 base = mix(
-    color_bg,
-    graphite,
-    (broad * 0.5 + 0.5) * 0.62
-  );
-  float glow = (ribbon * 0.12 + echo * 0.07) * (0.45 + focus);
-  return base + color_accent * glow;
-}
-
 void main() {
   vec2 uv = v_texCoord;
   vec2 mouse_norm = u_mouse / u_resolution;
   float t = u_time * 0.2;
-  vec3 final_color;
-
-  if (u_variant > 2.5) {
-    final_color = studioShader(uv, mouse_norm, t);
-  } else if (u_variant > 1.5) {
-    final_color = archiveShader(uv, mouse_norm, t);
-  } else if (u_variant > 0.5) {
-    final_color = emberShader(uv, mouse_norm, t);
-  } else {
-    final_color = liquidShader(uv, mouse_norm, t);
-  }
+  vec3 final_color = liquidShader(uv, mouse_norm, t);
 
   float grain = fract(
     sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453
@@ -316,10 +185,6 @@ void main() {
   const timeLocation = gl.getUniformLocation(program, 'u_time');
   const resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
   const mouseLocation = gl.getUniformLocation(program, 'u_mouse');
-  const variantLocation = gl.getUniformLocation(program, 'u_variant');
-  const isEmber = canvas.dataset.shaderVariant === 'ember';
-  const isArchive = canvas.dataset.shaderVariant === 'archive';
-  const isStudio = canvas.dataset.shaderVariant === 'studio';
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   );
@@ -358,12 +223,6 @@ void main() {
       gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
     }
     if (mouseLocation) gl.uniform2f(mouseLocation, mouseX, mouseY);
-    if (variantLocation) {
-      gl.uniform1f(
-        variantLocation,
-        isStudio ? 3.0 : (isArchive ? 2.0 : (isEmber ? 1.0 : 0.0))
-      );
-    }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 

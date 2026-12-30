@@ -1,10 +1,10 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
-/// Overrides the site favicon for the current page via [Document.head].
+/// The icon of the current page in tabs and search results.
 ///
-/// Uses a stable `id` so nested pages replace the global favicon from
-/// [main.server.dart] during pre-render.
+/// Every page sets exactly one: there is no site-wide icon behind it, because
+/// a page would then carry both.
 class AppFavicon extends StatelessComponent {
   const AppFavicon({
     required this.href,
@@ -15,15 +15,19 @@ class AppFavicon extends StatelessComponent {
   final String href;
   final String? type;
 
-  static const elementId = 'site-favicon';
-
   @override
   Component build(BuildContext context) {
-    final resolvedType = type ?? (href.endsWith('.webp') ? 'image/webp' : 'image/png');
+    final resolvedType =
+        type ??
+        switch (href.split('.').last) {
+          'svg' => 'image/svg+xml',
+          'webp' => 'image/webp',
+          _ => 'image/png',
+        };
 
     return Document.head(
       children: [
-        link(id: elementId, rel: 'icon', type: resolvedType, href: href),
+        link(rel: 'icon', type: resolvedType, href: href),
       ],
     );
   }
