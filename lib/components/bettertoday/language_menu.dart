@@ -105,7 +105,9 @@ class LanguageMenu extends StatelessComponent {
           },
         ),
         css('svg').styles(flex: const Flex(shrink: 0)),
-        css('span, svg:last-child').styles(display: .none),
+        // Two rules: only the first part of a list gets the parent selector.
+        css('span').styles(display: .none),
+        css('svg:last-child').styles(display: .none),
       ]),
       css('&[open] summary').styles(color: betterAccent),
       css('.language-list').styles(
